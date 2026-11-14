@@ -287,3 +287,34 @@ main > section { position: relative; padding: clamp(90px, 14vh, 160px) var(--pad
   .scroll-cue::after { animation: none; }
   .phone, .btn { transition: none; }
 }
+
+/* Mochi, the guide in the corner */
+.mochi { position: fixed; right: clamp(12px, 2.4vw, 28px); bottom: clamp(12px, 2.4vw, 26px); z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; }
+.mochi[hidden] { display: none; }
+.mochi-body { pointer-events: auto; width: 84px; height: 84px; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 50%; }
+.mochi-body canvas { width: 84px; height: 84px; display: block; }
+.mochi-body:focus-visible { outline: 2px solid #C9C4FF; outline-offset: 2px; }
+.mochi-say {
+  pointer-events: auto; position: relative; width: min(300px, calc(100vw - 32px)); padding: 16px 18px 14px; margin-right: 12px;
+  background: rgba(16, 16, 20, .82); border: 1px solid var(--line-2); border-radius: 14px 14px 4px 14px;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .9);
+  opacity: 0; transform: translateY(8px) scale(.97); transform-origin: bottom right;
+  transition: opacity .25s, transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+.mochi-say.on { opacity: 1; transform: none; }
+.mochi-say[hidden] { display: none; }
+.mochi-text { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: #D8D8DE; padding-right: 14px; }
+.mochi-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.mochi-acts[hidden] { display: none; }
+.mochi-acts .btn { height: 30px; }
+.mochi-x { position: absolute; top: 6px; right: 8px; width: 26px; height: 26px; border: 0; background: none; color: var(--dim); font-size: 18px; line-height: 1; cursor: pointer; border-radius: 50%; }
+.mochi-x:hover { color: var(--ink); background: rgba(255, 255, 255, .06); }
+.mochi-back { background: none; border: 0; font: inherit; color: var(--dim); cursor: pointer; padding: 0; }
+.mochi-back:hover { color: var(--ink); }
+.mochi-back[hidden] { display: none; }
+@media (max-width: 520px) {
+  .mochi-body, .mochi-body canvas { width: 68px; height: 68px; }
+  .mochi-say { margin-right: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .mochi-say { transition: none; } }
