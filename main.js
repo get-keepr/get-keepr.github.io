@@ -59,7 +59,7 @@
 
   if (reduce || !window.gsap || !window.ScrollTrigger) {
     $$('.sl').forEach((l, i) => (l.style.opacity = i === 3 ? 1 : 0));
-    blocks.forEach((b, i) => { b.classList.add('k'); b.style.color = keyColors[Math.floor(i / 10)]; });
+    blocks.forEach((b, i) => { b.classList.add('k'); b.style.color = keyColors[i % keyColors.length]; });
     typed.textContent = link;
     return;
   }
