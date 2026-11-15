@@ -1,4 +1,4 @@
-// Mochi, the typing buddy from the app, as a guide to this page. It sits in
+// Bujji, the typing buddy from the app, as a guide to this page. It sits in
 // the corner, follows your pointer with its eyes, says a line about the part
 // of the page you reach, and can walk you through the whole page. Like in the
 // app it dozes when nothing happens, is tired late in the evening and asleep
@@ -10,9 +10,9 @@
     set(k, v) { try { localStorage.setItem('mochi.' + k, v); } catch {} },
   };
 
-  // what Mochi says on each part of the page, in tour order
+  // what Bujji says on each part of the page, in tour order
   const STOPS = [
-    { id: 'top', mood: 'happy', say: "Hi, I'm Mochi! In Keepr I sit just above your text box. Want me to show you around?" },
+    { id: 'top', mood: 'happy', say: "Hi, I'm Bujji! In Keepr I sit just above your text box. Want me to show you around?" },
     { id: 'strict', mood: 'idle', look: -1, say: 'Every message gets its own fresh key. If one key ever leaks, it opens one message, not weeks of chat.' },
     { id: 'verified', mood: 'happy', say: 'Every release is built in public and scanned by dozens of antivirus engines. I watch the numbers too.' },
     { id: 'privacy', mood: 'idle', prop: 'shield', say: "See the bubble inside the cube? That's your chat. No phone number, no ads, no analytics get in." },
@@ -31,13 +31,13 @@
       <div class="mochi-acts"></div>
       <button class="mochi-x" type="button" aria-label="Close">×</button>
     </div>
-    <button class="mochi-body" type="button" aria-label="Mochi, your guide. Tap for a tour of the page">
+    <button class="mochi-body" type="button" aria-label="Bujji, your guide. Tap for a tour of the page">
       <canvas width="120" height="120" aria-hidden="true"></canvas>
     </button>`;
   const back = document.createElement('button');
   back.type = 'button';
   back.className = 'mochi-back';
-  back.textContent = 'Bring Mochi back';
+  back.textContent = 'Bring Bujji back';
 
   function mount() {
     document.body.appendChild(root);
@@ -189,7 +189,7 @@
     if (st.touring >= 0) { endTour(); return; }
     hush();
     speak('Want me to go away?', [
-      ['Hide Mochi', () => { root.hidden = true; back.hidden = false; store.set('hidden', '1'); hush(); }],
+      ['Hide Bujji', () => { root.hidden = true; back.hidden = false; store.set('hidden', '1'); hush(); }],
       ['Stay', () => { flash('love', 1.2); hush(); }, true],
     ], { stay: true });
   });
@@ -201,7 +201,7 @@
   // say hello once, a moment after the page opens
   setTimeout(() => {
     if (root.hidden || st.touring >= 0) return;
-    if (st.asleep) speak('Zzz… Mochi is asleep. Pet me to wake me.');
+    if (st.asleep) speak('Zzz… Bujji is asleep. Pet me to wake me.');
     else if (!st.quiet || store.get('met') !== '1') offerTour();
     store.set('met', '1');
   }, 2600);
