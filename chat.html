@@ -57,7 +57,7 @@ a.btn{display:block;padding:14px;border-radius:16px;text-decoration:none;font-we
   // Android: open Keepr if it's installed (GitHub app.keepr.chat or Google Play
   // app.keepr.chat, so no package is named), otherwise go to the download.
   var open = android
-    ? 'intent://chat/' + id.replace('#', '%23') + '#Intent;scheme=vibe;S.browser_fallback_url=' + encodeURIComponent(get) + ';end'
+    ? 'intent://chat/' + id.replace('#', '%23') + '#Intent;scheme=keepr;S.browser_fallback_url=' + encodeURIComponent(get) + ';end'
     : app;
   document.getElementById('open').href = open;
   document.getElementById('other').href = 'https://matrix.to/#/' + id;
