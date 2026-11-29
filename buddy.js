@@ -12,15 +12,14 @@
 
   // what Bujji says on each part of the page, in tour order
   const STOPS = [
-    { id: 'top', mood: 'happy', say: "Hi, I'm Bujji! In Keepr I sit just above your text box. Want me to show you around?" },
-    { id: 'strict', mood: 'idle', look: -1, say: 'Every message gets its own fresh key. If one key ever leaks, it opens one message, not weeks of chat.' },
-    { id: 'verified', mood: 'happy', say: 'Every release is built in public and scanned by dozens of antivirus engines. I watch the numbers too.' },
-    { id: 'privacy', mood: 'idle', prop: 'shield', say: "See the bubble inside the cube? That's your chat. No phone number, no ads, no analytics get in." },
-    { id: 'tour', mood: 'love', say: 'Screens from the latest build. That little blob above the text box in the first one? Me!' },
-    { id: 'features', mood: 'puzzled', say: 'Polls, places, locked chats, send later… In the app, hold me and I can schedule a message for you.' },
-    { id: 'download', mood: 'love', say: "Pick your phone. I'll be waiting in your chats. I even hop when you hit send." },
-    { id: 'support', mood: 'happy', say: 'No ads and no investors here. A little support keeps Keepr going.' },
-    { id: 'close', mood: 'giggle', say: 'Your chats, kept. See you inside!' },
+    { id: 'top', mood: 'happy', say: "Hi, I'm Bujji! In Keepr I sit just above your text box. Would you like a quick tour?" },
+    { id: 'why', mood: 'idle', say: 'Watch the message in the middle. Only the two phones can read it. Everyone in between sees noise.' },
+    { id: 'guarded', mood: 'idle', prop: 'shield', say: 'Every message gets its own key, and direct chats between Keepr phones add a post-quantum layer on top.' },
+    { id: 'bujji', mood: 'love', say: "That's me in the app! I react to what you type and cover my eyes when you write a password." },
+    { id: 'privacy', mood: 'happy', say: 'No ads, no analytics, no tracking code. Every release is scanned in public, and I check the numbers too.' },
+    { id: 'open', mood: 'happy', say: 'Keepr is open source and independent. A small contribution keeps it going.' },
+    { id: 'download', mood: 'love', say: "Choose your device. I'll be waiting in your chats, and I hop when you press send." },
+    { id: 'close', mood: 'giggle', say: 'Thanks for visiting. See you inside Keepr!' },
   ];
 
   const root = document.createElement('div');
@@ -102,7 +101,7 @@
     st.jumpUntil = now() + 1.4;
     const s = STOPS[i];
     const el = document.getElementById(s.id);
-    if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: s.id === 'privacy' ? 'start' : 'center' });
+    if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     st.base = s.mood; st.prop = s.prop || null; hop();
     const btns = [];
     if (i > 0) btns.push(['Back', () => goTo(i - 1)]);

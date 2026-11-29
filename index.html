@@ -3,270 +3,365 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keepr – Matrix messenger with servers and channels, end-to-end encrypted</title>
-<meta name="description" content="Keepr is a free, open-source Matrix messenger with servers and channels. End-to-end encrypted, a fresh key for every message, for Android, iPhone and the web.">
-<meta name="theme-color" content="#050506">
+<title>Keepr · Private messaging, made personal</title>
+<meta name="description" content="Keepr is a free, open-source messenger with end-to-end encryption on every chat. No phone number, no ads, no tracking. For Android, iPhone and the web.">
+<meta name="theme-color" content="#ffffff">
 <meta name="google-site-verification" content="Ztx1qhZuA-VAZ-xgw5QEOuz_ScKFMot9_ri34N92wpc">
 <link rel="canonical" href="https://get-keepr.github.io/">
-<meta name="keywords" content="Keepr, Matrix client, Matrix messenger, servers and channels, end-to-end encrypted messenger, private messenger, open source chat app, Android, iPhone">
+<meta name="keywords" content="Keepr, private messenger, encrypted messenger, Matrix client, open source chat app, end-to-end encryption, Android, iPhone">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Keepr","alternateName":"Keepr Matrix messenger","applicationCategory":"CommunicationApplication","operatingSystem":"Android, iOS, Web","description":"A free, open-source Matrix messenger with servers and channels. Every chat is end-to-end encrypted.","url":"https://get-keepr.github.io/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/agpl-3.0.html","codeRepository":"https://github.com/blackshadowde/Keepr"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Keepr","applicationCategory":"CommunicationApplication","operatingSystem":"Android, iOS, Web","description":"A free, open-source messenger with end-to-end encryption on every chat. No phone number, no ads, no tracking.","url":"https://get-keepr.github.io/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/agpl-3.0.html","codeRepository":"https://github.com/blackshadowde/Keepr"}
 </script>
-<meta property="og:title" content="Keepr · Your servers. Matrix privacy.">
-<meta property="og:description" content="A free, open-source Matrix messenger with servers and channels. Every chat end-to-end encrypted.">
+<meta property="og:title" content="Keepr · Private messaging, made personal">
+<meta property="og:description" content="A free, open-source messenger with end-to-end encryption on every chat. No phone number, no ads, no tracking.">
 <meta property="og:image" content="https://get-keepr.github.io/assets/og.png">
 <meta property="og:url" content="https://get-keepr.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
-<link rel="preload" href="assets/inter-display.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="preload" href="assets/gsf-semibold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/gsf-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
+
+<div class="notice">
+  <p>Keepr is independent and free, with no ads and no investors. Your support keeps it that way. <a href="#support">Support Keepr</a></p>
+</div>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Keepr home">
-    <img src="assets/icon.png" alt="" width="22" height="22">
-    <span>Keepr</span>
-  </a>
-  <nav aria-label="Sections">
-    <a href="#strict">Privacy</a>
-    <a href="#tour">Tour</a>
-    <a href="#features">Features</a>
-    <a href="faq.html">FAQ</a>
-    <a class="btn tiny" href="#download">Get Keepr</a>
-  </nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Keepr home">
+      <img src="assets/icon.png" alt="" width="34" height="34">
+      <span>Keepr</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#download">Get Keepr</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="faq.html">Help</a>
+      <a href="https://github.com/blackshadowde/Keepr">Source code</a>
+    </nav>
+    <a class="btn outline small nav-cta" href="#support">Support Keepr</a>
+  </div>
 </header>
 
 <main id="main">
 
-<!-- 1. Opening -->
-<section class="hero" id="top" data-scene="x:0 y:-0.15 s:1 a:1 m:0 g:0 w:1">
-  <div class="hero-copy">
-    <h1 class="display reveal">Your servers.<br>Matrix privacy.<br><span class="dim">Zero tracking.</span></h1>
-    <p class="mono lede reveal">A free, open-source messenger with servers, channels and DMs side by side. Every chat is end-to-end encrypted, and it talks to every other Matrix app.</p>
-    <div class="cta reveal">
-      <a class="btn primary" href="#download">Get Keepr</a>
-      <a class="btn" href="https://github.com/blackshadowde/Keepr">View source</a>
-    </div>
-    <p class="mono tiny-note reveal">Android · iPhone · Web</p>
-  </div>
-  <a class="scroll-cue mono" href="#strict">Scroll</a>
-</section>
-
-<!-- 2. Strict encryption -->
-<section class="split" id="strict" data-scene="x:1.25 y:0.35 s:0.62 a:1 m:0 g:0 w:0.8">
-  <div class="split-copy">
-    <h2 class="display reveal">A fresh key for every message –<br><span class="dim">not every hundred</span></h2>
-    <p class="mono small reveal">Strict encryption replaces your chat's key for every single message, in direct chats and groups. A leaked key unlocks one message, not weeks of your chat.</p>
-  </div>
-  <div class="panel table reveal" role="table" aria-label="Strict encryption compared with the Matrix default">
-    <div class="tr th" role="row"><span role="columnheader"></span><span role="columnheader"><i class="dot"></i>Strict</span><span role="columnheader">Matrix default</span></div>
-    <div class="tr" role="row"><span role="rowheader">New key</span><b role="cell">Every message</b><span role="cell">100 msgs or a week</span></div>
-    <div class="tr" role="row"><span role="rowheader">One leaked key opens</span><b role="cell">1 message</b><span role="cell">Up to 100</span></div>
-    <div class="tr" role="row"><span role="rowheader">Groups too</span><b role="cell">Yes</b><span role="cell">Yes</span></div>
-    <div class="tr" role="row"><span role="rowheader">Other Matrix apps</span><b role="cell">Still read it</b><span role="cell">Read it</span></div>
-    <div class="tr" role="row"><span role="rowheader">New chats</span><b role="cell">On by default</b><span role="cell">Off</span></div>
-  </div>
-</section>
-
-<!-- 3. Scanned in public -->
-<section class="numbers" id="verified" data-scene="x:0 y:0.85 s:0.42 a:1 m:0 g:1 w:0.9">
-  <h2 class="display center reveal">Checked in public, every release</h2>
-  <div class="stats reveal">
-    <div><span class="mono label">Antivirus engines</span><b class="vt-ratio">0 / 68</b></div>
-    <div><span class="mono label">Known trackers</span><b>0 / 432</b></div>
-    <div><span class="mono label">Analytics</span><b>None</b></div>
-    <div><span class="mono label">License</span><b>AGPL-3.0</b></div>
-  </div>
-  <div class="panel vt reveal">
-    <div class="vt-row"><span class="mono label">Release</span><b class="vt-version">Keepr 3.1.111</b></div>
-    <div class="vt-row"><span class="mono label">Result</span><b class="vt-result green">0 of 68 engines flagged it</b></div>
-    <div class="vt-row vt-hash"><span class="mono label">SHA-256</span><code class="vt-sha">0c9d15513cc828f81b7ebf7d39c42027bb221f5e602927406ac034aef17ef9b8</code></div>
-    <div class="vt-actions">
-      <a class="btn primary vt-report" href="https://www.virustotal.com/gui/file/0c9d15513cc828f81b7ebf7d39c42027bb221f5e602927406ac034aef17ef9b8">VirusTotal report</a>
-      <a class="btn vt-notes" href="https://github.com/blackshadowde/Keepr/releases/latest">Release notes</a>
-    </div>
-  </div>
-  <ol class="steps mono reveal">
-    <li><b>Built in public.</b> GitHub builds each APK from the open source code. The build log is public.</li>
-    <li><b>Scanned automatically.</b> Each release goes to VirusTotal and the result is written into its notes.</li>
-    <li><b>Same file, provably.</b> The SHA-256 above is the fingerprint of the APK you download, and of the file VirusTotal scanned.</li>
-    <li><b>Nothing extra inside.</b> No Firebase, no analytics. Every server Keepr talks to is in the <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/PRIVACY.md">privacy policy</a>.</li>
-  </ol>
-</section>
-
-<!-- 4. Secured by design -->
-<section class="secure" id="privacy" data-scene="x:0 y:-0.02 s:0.9 a:1 m:1 g:1 w:0.7">
-  <h2 class="display huge center reveal">Secured by design</h2>
-  <div class="secure-space" aria-hidden="true"></div>
-  <p class="mono label center reveal">What stays out of Keepr</p>
-  <ul class="wall reveal">
-    <li><b>No phone number</b><span>Sign up with a name</span></li>
-    <li><b>No ads</b><span>Not now, not later</span></li>
-    <li><b>No analytics</b><span>Nothing counted or sold</span></li>
-    <li><b>No trackers</b><span>No tracking SDKs inside</span></li>
-    <li><b>Quiet push</b><span>Only a room and message ID</span></li>
-    <li><b>Encrypted first</b><span>Locked before it leaves</span></li>
-    <li><b>Your server</b><span>Your account lives where you pick</span></li>
-    <li><b>Locked chats</b><span>Behind your fingerprint</span></li>
-    <li><b>Open source</b><span>Every line on GitHub</span></li>
-    <li><b>Matrix standard</b><span>Talks to every Matrix app</span></li>
-  </ul>
-</section>
-
-<!-- 5. Tour -->
-<section class="tour" id="tour" data-scene="x:0 y:1.55 s:0.5 a:0.55 m:0 g:0.35 w:0.5">
-  <div class="tour-head">
-    <h2 class="display reveal">Feels like home.<br><span class="dim">Works like Matrix.</span></h2>
-    <p class="mono small reveal">Screens from the latest build.</p>
-  </div>
-  <div class="tour-track" tabindex="0" aria-label="App screens, scroll sideways">
-    <figure class="shot">
-      <div class="phone"><img src="assets/buddy.webp?v=3" alt="A chat with Bujji, the typing buddy, sitting above the text box" loading="lazy" width="780" height="1688"></div>
-      <figcaption><b>Bujji.</b> <span>A typing buddy above your text box. Its face follows your words, it hops when you send and covers its eyes for passwords.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="phone"><img src="assets/home.webp?v=3" alt="Home with unread chats opened up, each with its own reply box" loading="lazy" width="780" height="1688"></div>
-      <figcaption><b>Home.</b> <span>Unread chats open up so you can reply right there. Chats and Spaces side by side.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="phone"><img src="assets/chat.webp?v=3" alt="A chat with rounded bubbles that line up in runs" loading="lazy" width="780" height="1688"></div>
-      <figcaption><b>Bubbles.</b> <span>Every run lines up, with their picture sitting in the curve of the last bubble.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="phone"><img src="assets/menu.webp?v=3" alt="The message menu: actions on an arc around a held message" loading="lazy" width="780" height="1688"></div>
-      <figcaption><b>Message menu.</b> <span>Hold a message and its actions fan out on an arc. Slide to one and let go.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="phone"><img src="assets/group.webp" alt="A group chat with a poll card showing votes" loading="lazy" width="780" height="1688"></div>
-      <figcaption><b>Polls.</b> <span>Ask the group. Answers fill with their share of votes and the faces of who picked them.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="phone"><img src="assets/strict.webp?v=2" alt="The strict encryption introduction" loading="lazy" width="780" height="1688"></div>
-      <figcaption><b>Plain words.</b> <span>Every protection says what it does and who can turn it on.</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- 6. Features -->
-<section class="features" id="features" data-scene="x:-1.3 y:0.9 s:0.4 a:0.5 m:0 g:0.2 w:0.4">
-  <h2 class="display reveal">Made for real life</h2>
-  <div class="grid reveal">
-    <article><span class="mono label">01</span><h3>Bujji</h3><p>A typing buddy that reacts to what you write, reminds you to reply and dresses up as you chat.</p></article>
-    <article><span class="mono label">02</span><h3>Polls</h3><p>Ask once, see who picked what. One answer or many.</p></article>
-    <article><span class="mono label">03</span><h3>Share a place</h3><p>Send where you are, or drop a pin anywhere on the map.</p></article>
-    <article><span class="mono label">04</span><h3>Locked chats</h3><p>Hide a chat behind your fingerprint.</p></article>
-    <article><span class="mono label">05</span><h3>Send later</h3><p>Write it now. It arrives in their morning.</p></article>
-    <article><span class="mono label">06</span><h3>Their time</h3><p>Their local time sits under their name, so you never text at 3 AM.</p></article>
-    <article><span class="mono label">07</span><h3>Disappearing messages</h3><p>Per chat, from an hour to 90 days.</p></article>
-    <article><span class="mono label">08</span><h3>Calls</h3><p>Encrypted voice and video, with a floating window when you leave.</p></article>
-    <article><span class="mono label">09</span><h3>Threads</h3><p>Turn any message into a named thread beside the chat.</p></article>
-    <article><span class="mono label">10</span><h3>Music cards</h3><p>Spotify, YouTube Music, Apple Music, JioSaavn and more become a player card.</p></article>
-    <article><span class="mono label">11</span><h3>Hot words</h3><p>Good night, happy birthday, laughter: some words fill the screen when they arrive.</p></article>
-    <article><span class="mono label">12</span><h3>Low data mode</h3><p>Photos load only when you tap them. Uploads get smaller.</p></article>
-
-  </div>
-</section>
-
-<!-- 7. Download -->
-<section class="download" id="download" data-scene="x:0 y:1.4 s:0.45 a:0.6 m:0 g:0.5 w:0.6">
-  <h2 class="display center reveal">Get Keepr</h2>
-  <p class="mono small center reveal">Free on every device. Your chats follow you.</p>
-  <div class="platforms reveal">
-    <article class="plat">
-      <span class="mono label">Android</span>
-      <p>Download the APK and open it. Updates arrive inside the app.</p>
-      <a class="btn primary" id="apk-toggle" href="https://github.com/blackshadowde/Keepr/releases/latest" aria-expanded="false" aria-controls="apk-panel">Download APK</a>
-      <div class="apk-panel" id="apk-panel" hidden>
-        <div class="apk-head"><b class="apk-version">Keepr</b><span class="apk-meta mono"></span></div>
-        <div class="apk-notes"></div>
-        <a class="btn primary apk-get" href="https://github.com/blackshadowde/Keepr/releases/latest">Download</a>
-        <p class="note">Open the file once it's downloaded. If Android asks, allow "Install unknown apps" for your browser. Updating? Install it over the old one; your chats stay.</p>
-        <a class="note-link" href="https://github.com/blackshadowde/Keepr/releases">All versions on GitHub</a>
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>Say it in private.</h1>
+      <p class="lead">Keepr is a free, open-source messenger with end-to-end encryption on every chat. No phone number, no ads, and it connects to the whole Matrix network.</p>
+      <div class="actions">
+        <a class="btn primary" href="#download">Get Keepr</a>
+        <a class="btn ghost" href="#features">See how it works</a>
       </div>
-      <a class="btn" href="obtainium://add/https://github.com/blackshadowde/Keepr">Add to Obtainium</a>
-      <p class="note"><a href="https://obtainium.imranr.dev">Obtainium</a> installs Keepr from its GitHub releases and keeps it updated. Or add <code>github.com/blackshadowde/Keepr</code> by hand.</p>
-    </article>
-    <article class="plat">
-      <span class="mono label">iPhone</span>
-      <p>Install <a href="https://sidestore.io">SideStore</a> or <a href="https://altstore.io">AltStore</a> first, then add Keepr's source. Updates show up there.</p>
-      <a class="btn primary" href="sidestore://source?url=https%3A%2F%2Fraw.githubusercontent.com%2Fblackshadowde%2FVibe-flutter%2FVibe%2Faltstore.json">Add to SideStore</a>
-      <a class="btn" href="altstore://source?url=https%3A%2F%2Fraw.githubusercontent.com%2Fblackshadowde%2FVibe-flutter%2FVibe%2Faltstore.json">Add to AltStore</a>
-      <div class="row2">
-        <button class="btn" type="button" id="copy-source">Copy source link</button>
-        <a class="btn" id="ipa" href="https://github.com/blackshadowde/Keepr/releases">Download IPA</a>
+      <p class="fine">Available for Android, iPhone and the web</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="device back"><img src="assets/chat.webp?v=3" alt="" width="780" height="1688"></div>
+      <div class="device front"><img src="assets/home.webp?v=3" alt="" width="780" height="1688"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Why -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <h2>Why choose Keepr?</h2>
+      <p class="lead">What you say belongs to the people you say it to. Every message is encrypted on your phone before it leaves, and only the people in the chat can read it.</p>
+    </div>
+    <div class="cipher reveal" aria-hidden="true">
+      <div class="cipher-side">
+        <span class="cipher-who">You</span>
+        <div class="bubble mine">See you at 8?</div>
       </div>
-    </article>
-    <article class="plat">
-      <span class="mono label">Web</span>
-      <p>Open Keepr in your browser. Nothing to install.</p>
-      <a class="btn primary" href="https://blackshadowde.github.io/Keepr/">Open in browser</a>
-    </article>
-  </div>
-
-  <aside class="panel play-test reveal" id="play-test" aria-label="Testing on Google Play">
-    <span class="mono label"><i class="dot"></i>Google Play · testing now</span>
-    <p><b>Keepr is in testing on Google Play.</b> Anyone can join in three steps:</p>
-    <ol class="play-test-steps mono">
-      <li><a href="https://groups.google.com/g/keepr-app-testers">Join the testers group</a> with your Google account</li>
-      <li><a href="https://play.google.com/apps/testing/app.vibe.chat">Open the test page</a> and tap "Become a tester"</li>
-      <li>Install Keepr from the Play Store</li>
-    </ol>
-    <div class="play-test-links">
-      <a class="btn primary" href="https://groups.google.com/g/keepr-app-testers">1. Join the group</a>
-      <a class="btn ghost" href="https://play.google.com/apps/testing/app.vibe.chat">2. Become a tester</a>
-      <a class="btn ghost" href="https://play.google.com/store/apps/details?id=app.vibe.chat">3. Install</a>
+      <div class="cipher-wire">
+        <svg class="cipher-lock" viewBox="0 0 24 24" width="28" height="28"><rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="currentColor"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+        <code class="cipher-text">See you at 8?</code>
+        <span class="cipher-line"></span>
+      </div>
+      <div class="cipher-side">
+        <span class="cipher-who">Aria</span>
+        <div class="bubble theirs">See you at 8?</div>
+      </div>
     </div>
-    <p class="note">After joining, updates come through the Play Store like any app. It can take a few minutes after joining the group before the test page lets you in.</p>
-  </aside>
-</section>
-
-<!-- 8. Support -->
-<section class="support" id="support" data-scene="x:0 y:1.4 s:0.45 a:0.6 m:0 g:0.5 w:0.6">
-  <div class="panel support-card reveal">
-    <div>
-      <span class="mono label">Support</span>
-      <h2 class="display">Keep Keepr free</h2>
-      <p class="mono small">No ads and no investors. If Keepr makes your day better, you can help pay for its development.</p>
-      <p class="mono upi">UPI <code>ashish.boddu@ybl</code></p>
+    <p class="sr-only">An animation shows a message being encrypted on the sender's phone, travelling as unreadable text, and being decrypted on the recipient's phone.</p>
+    <div class="pillars">
+      <article class="reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 20 20 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>No phone number</h3>
+        <p>Sign up with a name of your choosing. Share a link or a code, and keep your number to yourself.</p>
+      </article>
+      <article class="reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="14" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="7" r="1" fill="currentColor"/><circle cx="8" cy="17" r="1" fill="currentColor"/></svg></span>
+        <h3>Your server, your choice</h3>
+        <p>Use Keepr's own server or any Matrix server you trust. Your account lives where you decide.</p>
+      </article>
+      <article class="reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 10.8 15.6 7.2M8.4 13.2l7.2 3.6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <h3>Open by design</h3>
+        <p>Keepr speaks Matrix, an open standard. Talk to anyone on any Matrix app, on any server.</p>
+      </article>
     </div>
-    <img src="assets/upi.png" alt="UPI QR code for donations" width="180" height="180" loading="lazy">
   </div>
 </section>
 
-<!-- 9. Close -->
-<section class="close" id="close" data-scene="x:0 y:0.35 s:0.85 a:1 m:0 g:1 w:1">
-  <h2 class="display center reveal">Your chats,<br>kept.</h2>
-  <p class="mono small center reveal">Chat, call and share on the server you choose.</p>
-  <div class="cta center reveal">
-    <a class="btn primary" href="#download">Get Keepr</a>
-    <a class="btn" href="faq.html">Read the FAQ</a>
+<!-- Features -->
+<section class="features" id="features">
+  <div class="wrap">
+
+    <div class="row lead-row reveal" id="guarded">
+      <div class="row-copy">
+        <p class="kicker">Encryption</p>
+        <h2>Every word, guarded.</h2>
+        <p>Messages, photos, voice notes and calls are end-to-end encrypted with the Matrix standard. Strict encryption gives every message its own key, so a single key can never unlock a conversation.</p>
+        <p>Direct chats between Keepr phones add a post-quantum layer on top, so they stay protected against the computers of tomorrow.</p>
+        <ul class="ticks">
+          <li>A new key for every message</li>
+          <li>Post-quantum protection in direct chats</li>
+          <li>Status and local time shared end-to-end encrypted</li>
+        </ul>
+      </div>
+      <div class="row-art"><div class="device"><img src="assets/chat.webp?v=3" alt="A Keepr chat with rounded message bubbles" loading="lazy" width="780" height="1688"></div></div>
+    </div>
+
+    <div class="row flip reveal">
+      <div class="row-copy">
+        <h3>Reply without opening</h3>
+        <p>New messages rise to the top of your home as cards. Answer right there, or open the chat when you have more to say.</p>
+      </div>
+      <div class="row-art"><div class="device"><img src="assets/home.webp?v=3" alt="Keepr home with unread chats shown as cards, each with its own reply box" loading="lazy" width="780" height="1688"></div></div>
+    </div>
+
+    <div class="row reveal" id="bujji">
+      <div class="row-copy">
+        <h3>A little company</h3>
+        <p>Meet Bujji, your typing buddy. It reacts to your words, covers its eyes before you send a password and quietly falls asleep after midnight. Everything it notices stays on your phone.</p>
+      </div>
+      <div class="row-art"><div class="device"><img src="assets/buddy.webp?v=3" alt="A chat with Bujji, the typing buddy, above the text box" loading="lazy" width="780" height="1688"></div></div>
+    </div>
+
+    <div class="row flip reveal">
+      <div class="row-copy">
+        <h3>Everything, one slide away</h3>
+        <p>Hold a message and its actions fan out around it. Slide to the one you want and let go. Reactions sit close by.</p>
+      </div>
+      <div class="row-art"><div class="device"><img src="assets/menu.webp?v=3" alt="The message menu with actions arranged around a held message" loading="lazy" width="780" height="1688"></div></div>
+    </div>
+
+    <div class="row reveal">
+      <div class="row-copy">
+        <h3>Bring everyone together</h3>
+        <p>Start a group for friends, or a space with channels for a whole community. Ask a question with a poll, share a place on the map, and invite anyone with a link.</p>
+      </div>
+      <div class="row-art">
+        <div class="space-card" aria-hidden="true">
+          <div class="space-top">
+            <span class="space-logo">W</span>
+            <div><b>Weekend crew</b><small>Space · 24 members</small></div>
+          </div>
+          <ul class="chan">
+            <li class="on"># plans <span>3</span></li>
+            <li># photos</li>
+            <li># music</li>
+          </ul>
+          <div class="poll">
+            <b>Hike on Saturday?</b>
+            <div class="opt"><span style="width:62%"></span><em>Sunrise trail</em><i>62%</i></div>
+            <div class="opt"><span style="width:25%"></span><em>Lake loop</em><i>25%</i></div>
+            <div class="opt"><span style="width:13%"></span><em>Brunch instead</em><i>13%</i></div>
+          </div>
+          <div class="faces"><i style="background:#F26B6B">A</i><i style="background:#F5A04A">K</i><i style="background:#47B881">M</i><i style="background:#8A7CF0">S</i><i class="more">+20</i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-grid reveal">
+      <article><h4>Locked chats</h4><p>Keep a chat behind your fingerprint.</p></article>
+      <article><h4>Send later</h4><p>Write now, deliver in their morning.</p></article>
+      <article><h4>Disappearing messages</h4><p>From one hour to ninety days.</p></article>
+      <article><h4>Calls</h4><p>Encrypted voice and video calls.</p></article>
+      <article><h4>Threads</h4><p>Keep side conversations tidy.</p></article>
+      <article><h4>Block screenshots</h4><p>Keep your screen to yourself on Android.</p></article>
+      <article><h4>Wallpapers</h4><p>Including one that follows your music.</p></article>
+      <article><h4>Low data mode</h4><p>Photos load only when you tap them.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="privacy" id="privacy">
+  <div class="wrap row reveal">
+    <div class="row-copy">
+      <h2>Nothing to sell. Nothing to track.</h2>
+      <p>There are no ads in Keepr, no analytics and no tracking code. We don't build profiles, and we don't want your data.</p>
+      <p>Every release is built in public from its source code and scanned by dozens of antivirus engines. The result is published with each release, so you never have to take our word for it.</p>
+      <div class="vt card">
+        <div class="vt-head">
+          <span class="vt-badge">✓</span>
+          <div><b class="vt-result green">0 of 68 engines flagged it</b><small class="vt-version">Keepr 3.1.111</small></div>
+          <b class="vt-ratio">0 / 68</b>
+        </div>
+        <p class="vt-hash"><span>SHA-256</span> <code class="vt-sha">0c9d15513cc828f81b7ebf7d39c42027bb221f5e602927406ac034aef17ef9b8</code></p>
+        <div class="vt-actions">
+          <a class="btn outline small vt-report" href="https://www.virustotal.com/gui/file/0c9d15513cc828f81b7ebf7d39c42027bb221f5e602927406ac034aef17ef9b8">View the scan</a>
+          <a class="btn text small vt-notes" href="https://github.com/blackshadowde/Keepr/releases/latest">Release notes</a>
+        </div>
+      </div>
+    </div>
+    <div class="row-art">
+      <svg class="shield-art" viewBox="0 0 320 320" aria-hidden="true">
+        <circle cx="160" cy="160" r="150" fill="#EEF0FF"/>
+        <circle cx="160" cy="160" r="118" fill="none" stroke="#C9CEFB" stroke-width="2" stroke-dasharray="6 8"/>
+        <path d="M160 62 232 90v62c0 50-31 88-72 104-41-16-72-54-72-104V90z" fill="#4A55E0"/>
+        <path d="M160 62 232 90v62c0 50-31 88-72 104z" fill="#6A74F0"/>
+        <path d="m128 158 22 22 44-46" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <g font-family="inherit" font-weight="600" font-size="13" fill="#4A55E0">
+          <g transform="translate(46 70)"><rect width="60" height="30" rx="15" fill="#fff" stroke="#C9CEFB"/><text x="30" y="20" text-anchor="middle">No ads</text></g>
+          <g transform="translate(222 58)"><rect width="76" height="30" rx="15" fill="#fff" stroke="#C9CEFB"/><text x="38" y="20" text-anchor="middle">No trackers</text></g>
+          <g transform="translate(18 228)"><rect width="88" height="30" rx="15" fill="#fff" stroke="#C9CEFB"/><text x="44" y="20" text-anchor="middle">No analytics</text></g>
+          <g transform="translate(214 246)"><rect width="88" height="30" rx="15" fill="#fff" stroke="#C9CEFB"/><text x="44" y="20" text-anchor="middle">Open source</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- Open and independent -->
+<section class="open" id="open">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <h2>Free, open and independent</h2>
+      <p class="lead">Keepr is open-source software under the GNU AGPL. Anyone can read the code, check how it works and build it themselves. It is made by an independent developer and funded only by the people who use it.</p>
+      <div class="actions center">
+        <a class="btn primary" href="#support">Support Keepr</a>
+        <a class="btn outline" href="https://github.com/blackshadowde/Keepr">View the source code</a>
+      </div>
+    </div>
+    <div class="support card reveal" id="support">
+      <div>
+        <h3>Support Keepr</h3>
+        <p>Keepr has no ads and no investors. If it makes your day a little better, a contribution of any size helps pay for its development and its server.</p>
+        <p class="upi">UPI <code>ashish.boddu@ybl</code></p>
+      </div>
+      <img src="assets/upi.png" alt="UPI QR code for contributions to Keepr" width="168" height="168" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- Download -->
+<section class="download" id="download">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <h2>Get Keepr</h2>
+      <p class="lead">Free on every device. Your chats follow you.</p>
+    </div>
+    <div class="platforms reveal">
+      <article class="plat card">
+        <span class="plat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 9h10v8a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 17z" fill="currentColor"/><path d="M8 8a4 4 0 0 1 8 0z" fill="currentColor"/><path d="M5 10v5M19 10v5M10 18.5V21M14 18.5V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>Android</h3>
+        <p>Download the app and open it. New versions arrive inside Keepr.</p>
+        <a class="btn primary" id="apk-toggle" href="https://github.com/blackshadowde/Keepr/releases/latest" aria-expanded="false" aria-controls="apk-panel">Download for Android</a>
+        <div class="apk-panel" id="apk-panel" hidden>
+          <div class="apk-head"><b class="apk-version">Keepr</b><span class="apk-meta"></span></div>
+          <div class="apk-notes"></div>
+          <a class="btn primary small apk-get" href="https://github.com/blackshadowde/Keepr/releases/latest">Download</a>
+          <p class="note">Open the file once it has downloaded. If Android asks, allow your browser to install apps. To update, install the new version over the old one; your chats stay.</p>
+          <a class="note-link" href="https://github.com/blackshadowde/Keepr/releases">All versions</a>
+        </div>
+        <a class="btn outline" href="obtainium://add/https://github.com/blackshadowde/Keepr">Add to Obtainium</a>
+        <p class="note"><a href="https://obtainium.imranr.dev">Obtainium</a> installs Keepr from its releases and keeps it up to date.</p>
+      </article>
+      <article class="plat card">
+        <span class="plat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>iPhone</h3>
+        <p>Install <a href="https://sidestore.io">SideStore</a> or <a href="https://altstore.io">AltStore</a>, then add Keepr's source. Updates appear there.</p>
+        <a class="btn primary" href="sidestore://source?url=https%3A%2F%2Fraw.githubusercontent.com%2Fblackshadowde%2FVibe-flutter%2FVibe%2Faltstore.json">Add to SideStore</a>
+        <a class="btn outline" href="altstore://source?url=https%3A%2F%2Fraw.githubusercontent.com%2Fblackshadowde%2FVibe-flutter%2FVibe%2Faltstore.json">Add to AltStore</a>
+        <div class="row2">
+          <button class="btn text small" type="button" id="copy-source">Copy source link</button>
+          <a class="btn text small" id="ipa" href="https://github.com/blackshadowde/Keepr/releases">Download IPA</a>
+        </div>
+      </article>
+      <article class="plat card">
+        <span class="plat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <h3>Web</h3>
+        <p>Open Keepr in your browser. There is nothing to install.</p>
+        <a class="btn primary" href="https://blackshadowde.github.io/Keepr/">Open Keepr on the web</a>
+      </article>
+    </div>
+
+    <aside class="play-test card reveal" id="play-test" aria-label="Keepr on Google Play">
+      <p class="kicker">Google Play</p>
+      <p class="play-lead"><b>Keepr is in testing on Google Play.</b> Anyone can join in three steps.</p>
+      <ol class="play-test-steps">
+        <li><a href="https://groups.google.com/g/keepr-app-testers">Join the testers group</a> with your Google account</li>
+        <li><a href="https://play.google.com/apps/testing/app.vibe.chat">Open the test page</a> and tap "Become a tester"</li>
+        <li>Install Keepr from the Play Store</li>
+      </ol>
+      <div class="play-test-links">
+        <a class="btn primary small" href="https://groups.google.com/g/keepr-app-testers">1. Join the group</a>
+        <a class="btn ghost small" href="https://play.google.com/apps/testing/app.vibe.chat">2. Become a tester</a>
+        <a class="btn ghost small" href="https://play.google.com/store/apps/details?id=app.vibe.chat">3. Install</a>
+      </div>
+      <p class="note">Once you've joined, updates come through the Play Store. It can take a few minutes after joining the group before the test page lets you in.</p>
+    </aside>
   </div>
 </section>
 
 </main>
 
-<footer class="foot mono">
-  <div class="foot-row">
-    <span>© 2026 Keepr</span>
-    <nav aria-label="More">
-      <a href="faq.html">FAQ</a>
-      <a href="terms.html">Terms</a>
-      <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/PRIVACY.md">Privacy</a>
-      <a href="delete-account.html">Delete account</a>
-      <a href="https://github.com/blackshadowde/Keepr">Source</a>
-    </nav>
+<footer class="foot" id="close">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="30" height="30"><span>Keepr</span></a>
+        <p>Private messaging, made personal.</p>
+      </div>
+      <div class="foot-cols">
+        <nav aria-label="Keepr">
+          <h4>Keepr</h4>
+          <a href="#features">Features</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#support">Support Keepr</a>
+          <a href="faq.html">Help and FAQ</a>
+        </nav>
+        <nav aria-label="Download">
+          <h4>Download</h4>
+          <a href="#download">Android</a>
+          <a href="#download">iPhone</a>
+          <a href="https://blackshadowde.github.io/Keepr/">Web</a>
+        </nav>
+        <nav aria-label="Developers">
+          <h4>Developers</h4>
+          <a href="https://github.com/blackshadowde/Keepr">Source code</a>
+          <a href="https://github.com/blackshadowde/Keepr/releases">Releases</a>
+          <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/CHANGELOG.md">Changelog</a>
+          <a href="https://github.com/blackshadowde/Keepr/issues">Report a problem</a>
+        </nav>
+        <nav aria-label="Legal">
+          <h4>Legal</h4>
+          <a href="terms.html">Terms of use</a>
+          <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/PRIVACY.md">Privacy policy</a>
+          <a href="delete-account.html">Delete your account</a>
+        </nav>
+      </div>
+    </div>
+    <div class="foot-row">
+      <span>© 2026 Keepr</span>
+      <nav aria-label="More"></nav>
+    </div>
+    <p class="foot-fine">Keepr is free software under the GNU AGPL v3, based on <a href="https://github.com/krille-chan/fluffychat">FluffyChat</a>. Matrix is an open standard from the <a href="https://matrix.org">Matrix.org Foundation</a>. Keepr is an independent project and is not affiliated with or endorsed by any other app or company. Google Sans Flex font under the <a href="assets/GoogleSansFlex-OFL.txt">SIL Open Font License</a>.</p>
   </div>
-  <p>Keepr is free software under the GNU AGPL v3, based on <a href="https://github.com/krille-chan/fluffychat">FluffyChat</a>. Matrix is an open standard from the <a href="https://matrix.org">Matrix.org Foundation</a>. Keepr is an independent project, not affiliated with or endorsed by any other app or company. Product names belong to their owners. Inter font under the <a href="assets/Inter-OFL.txt">SIL Open Font License</a>.</p>
 </footer>
 
-<script src="scene.js?v=1" defer></script>
-<script src="main.js?v=8" defer></script>
+<script src="main.js?v=9" defer></script>
 <script src="playtest.js?v=2" defer></script>
-<script src="buddy.js?v=2" defer></script>
+<script src="buddy.js?v=3" defer></script>
 <script>
 // The newest release, read once: its download, notes and VirusTotal result.
 (function () {
@@ -310,7 +405,7 @@
     var open = panel.hidden;
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Hide details' : 'Download APK';
+    toggle.textContent = open ? 'Hide details' : 'Download for Android';
   });
 
   fetch('https://api.github.com/repos/blackshadowde/Keepr/releases/latest')
