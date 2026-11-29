@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="preload" href="assets/gsf-semibold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/gsf-regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -264,8 +264,10 @@
       <article class="plat card">
         <span class="plat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 9h10v8a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 17z" fill="currentColor"/><path d="M8 8a4 4 0 0 1 8 0z" fill="currentColor"/><path d="M5 10v5M19 10v5M10 18.5V21M14 18.5V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
         <h3>Android</h3>
-        <p>Download the app and open it. New versions arrive inside Keepr.</p>
-        <a class="btn primary" id="apk-toggle" href="https://github.com/blackshadowde/Keepr/releases/latest" aria-expanded="false" aria-controls="apk-panel">Download for Android</a>
+        <p>Get Keepr from Google Play, or download the app directly.</p>
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=app.vibe.chat">Get it on Google Play</a>
+        <p class="note">Keepr is rolling out on Google Play now. If it doesn't show up yet, check back shortly or download the app below.</p>
+        <a class="btn outline" id="apk-toggle" href="https://github.com/blackshadowde/Keepr/releases/latest" aria-expanded="false" aria-controls="apk-panel">Download the APK</a>
         <div class="apk-panel" id="apk-panel" hidden>
           <div class="apk-head"><b class="apk-version">Keepr</b><span class="apk-meta"></span></div>
           <div class="apk-notes"></div>
@@ -294,22 +296,6 @@
         <a class="btn primary" href="https://blackshadowde.github.io/Keepr/">Open Keepr on the web</a>
       </article>
     </div>
-
-    <aside class="play-test card reveal" id="play-test" aria-label="Keepr on Google Play">
-      <p class="kicker">Google Play</p>
-      <p class="play-lead"><b>Keepr is in testing on Google Play.</b> Anyone can join in three steps.</p>
-      <ol class="play-test-steps">
-        <li><a href="https://groups.google.com/g/keepr-app-testers">Join the testers group</a> with your Google account</li>
-        <li><a href="https://play.google.com/apps/testing/app.vibe.chat">Open the test page</a> and tap "Become a tester"</li>
-        <li>Install Keepr from the Play Store</li>
-      </ol>
-      <div class="play-test-links">
-        <a class="btn primary small" href="https://groups.google.com/g/keepr-app-testers">1. Join the group</a>
-        <a class="btn ghost small" href="https://play.google.com/apps/testing/app.vibe.chat">2. Become a tester</a>
-        <a class="btn ghost small" href="https://play.google.com/store/apps/details?id=app.vibe.chat">3. Install</a>
-      </div>
-      <p class="note">Once you've joined, updates come through the Play Store. It can take a few minutes after joining the group before the test page lets you in.</p>
-    </aside>
   </div>
 </section>
 
@@ -332,7 +318,8 @@
         </nav>
         <nav aria-label="Download">
           <h4>Download</h4>
-          <a href="#download">Android</a>
+          <a href="https://play.google.com/store/apps/details?id=app.vibe.chat">Google Play</a>
+          <a href="#download">Android APK</a>
           <a href="#download">iPhone</a>
           <a href="https://blackshadowde.github.io/Keepr/">Web</a>
         </nav>
@@ -360,7 +347,6 @@
 </footer>
 
 <script src="main.js?v=9" defer></script>
-<script src="playtest.js?v=2" defer></script>
 <script src="buddy.js?v=3" defer></script>
 <script>
 // The newest release, read once: its download, notes and VirusTotal result.
@@ -405,7 +391,7 @@
     var open = panel.hidden;
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Hide details' : 'Download for Android';
+    toggle.textContent = open ? 'Hide details' : 'Download the APK';
   });
 
   fetch('https://api.github.com/repos/blackshadowde/Keepr/releases/latest')
