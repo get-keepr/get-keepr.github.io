@@ -281,3 +281,64 @@ h3 { font-size: clamp(26px, 2.6vw, 34px); }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn, .mochi-say, .bubble { transition: none; }
 }
+
+/* text pages: help center, privacy, terms, delete account */
+.nav-links a[aria-current="page"] { color: var(--brand); }
+.page-hero { padding: 72px 0 48px; background: linear-gradient(180deg, #fff, var(--pale-2)); border-bottom: 1px solid var(--line); }
+.page-hero h1 { font-size: clamp(40px, 5vw, 60px); letter-spacing: -.035em; }
+.page-hero .lead { margin-top: 16px; }
+.page-hero .fine { margin-top: 14px; }
+.help-search { position: relative; max-width: 620px; margin-top: 30px; }
+.help-search svg { position: absolute; left: 20px; top: 50%; width: 22px; height: 22px; margin-top: -11px; color: var(--mute); }
+.help-search input { width: 100%; height: 60px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; padding: 0 22px 0 54px; font: 400 17px var(--font); color: var(--ink); box-shadow: 0 10px 30px -18px rgba(20, 24, 70, .35); }
+.help-search input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px #E2E5FF; }
+.doc-wrap { padding: 56px 0 110px; }
+.doc-grid { display: grid; grid-template-columns: 230px 1fr; gap: 64px; align-items: start; }
+.narrow { width: min(780px, 100% - 48px); margin: 0 auto; }
+.toc { position: sticky; top: 100px; }
+.toc-title { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-bottom: 12px; }
+.toc nav { display: flex; flex-direction: column; gap: 2px; border-left: 2px solid var(--line); }
+.toc a { color: var(--body); text-decoration: none; font-size: 15.5px; padding: 6px 0 6px 16px; margin-left: -2px; border-left: 2px solid transparent; line-height: 1.35; }
+.toc a:hover { color: var(--brand); border-left-color: var(--brand); }
+.doc { max-width: 720px; }
+.doc h2 { font-size: 28px; margin: 48px 0 14px; scroll-margin-top: 96px; }
+.doc > h2:first-child, .doc > section:first-child h2 { margin-top: 0; }
+.doc section { scroll-margin-top: 96px; }
+.doc p, .doc li { font-size: 17.5px; line-height: 1.7; }
+.doc p + p, .doc p + ul, .doc ul + p { margin-top: 14px; }
+.doc ul, .doc ol { padding-left: 22px; }
+.doc li + li { margin-top: 8px; }
+.doc b, .doc strong { color: var(--ink); font-weight: 600; }
+.doc code { background: var(--pale); color: #33366B; padding: 2px 6px; border-radius: 6px; }
+.doc a { word-break: break-word; }
+.doc-help { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 56px; padding: 24px 26px; }
+.doc-help b { color: var(--ink); font-size: 19px; }
+.doc-help p { margin-top: 4px; font-size: 16px; }
+.doc-help-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.help { min-width: 0; }
+.qa-group { scroll-margin-top: 96px; }
+.qa-group + .qa-group { margin-top: 44px; }
+.qa-group h2 { font-size: 26px; margin-bottom: 14px; }
+.qa { border: 1px solid var(--line); border-radius: 16px; background: #fff; margin-top: 10px; scroll-margin-top: 96px; transition: border-color .2s, box-shadow .2s; }
+.qa[open] { border-color: #C9CEFB; box-shadow: 0 14px 34px -26px rgba(20, 24, 70, .45); }
+.qa:target { border-color: var(--brand); }
+.qa summary { list-style: none; cursor: pointer; padding: 18px 56px 18px 22px; position: relative; font-weight: 600; font-size: 17.5px; color: var(--ink); line-height: 1.4; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: ""; position: absolute; right: 22px; top: 50%; width: 10px; height: 10px; margin-top: -7px; border-right: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(45deg); transition: transform .2s; }
+.qa[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.qa summary:hover { color: var(--brand); }
+.ans { padding: 0 22px 20px; }
+.ans p, .ans li { font-size: 16.5px; line-height: 1.65; }
+.ans p + p, .ans p + ul { margin-top: 10px; }
+.ans ul { padding-left: 20px; }
+.ans li + li { margin-top: 6px; }
+.ans b { color: var(--ink); font-weight: 600; }
+.help-empty { margin-top: 20px; font-size: 17px; }
+@media (max-width: 900px) {
+  .doc-grid { grid-template-columns: 1fr; gap: 28px; }
+  .toc { position: static; }
+  .toc nav { flex-direction: row; flex-wrap: wrap; gap: 8px; border: 0; }
+  .toc a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; margin: 0; font-size: 14.5px; background: #fff; }
+  .toc a:hover { border-color: var(--brand); }
+  .page-hero { padding: 48px 0 36px; }
+}

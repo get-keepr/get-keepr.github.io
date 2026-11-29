@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Keepr</title>
+<meta name="description" content="Keepr has no accounts of its own, no analytics, no ads and no tracking. This policy lists every server Keepr talks to and what each one can see.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://get-keepr.github.io/privacy.html">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/gsf-semibold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/gsf-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=13">
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav scrolled" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Keepr home">
+      <img src="assets/icon.png" alt="" width="34" height="34">
+      <span>Keepr</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#download">Get Keepr</a>
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="faq.html">Help</a>
+      <a href="https://github.com/blackshadowde/Keepr">Source code</a>
+    </nav>
+    <a class="btn outline small nav-cta" href="index.html#support">Support Keepr</a>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Legal</p>
+    <h1>Privacy policy</h1>
+    <p class="lead">Keepr has no accounts of its own, no analytics, no ads and no tracking. This page lists every server Keepr talks to and what each one can see.</p>
+    <p class="fine">Last updated 29 November 2026</p>
+  </div>
+</section>
+<section class="doc-wrap">
+  <div class="wrap doc-grid">
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <nav>
+        <a href="#your-matrix-server">Your Matrix server</a>
+        <a href="#notifications-android">Notifications (Android)</a>
+        <a href="#calls">Calls</a>
+        <a href="#other-servers-keepr-contacts">Other servers Keepr contacts</a>
+        <a href="#on-your-device">On your device</a>
+        <a href="#who-is-responsible">Who is responsible</a>
+        <a href="#legal-basis">Legal basis</a>
+        <a href="#how-long-data-is-kept">How long data is kept</a>
+        <a href="#your-rights">Your rights</a>
+        <a href="#data-outside-your-country">Data outside your country</a>
+        <a href="#children">Children</a>
+        <a href="#changes">Changes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </aside>
+    <article class="doc">
+<p>Keepr is a Matrix chat app. It has no accounts of its own, no analytics, no
+ads, no tracking and no Firebase. (When you share your location, Android's
+location service, which can be Google's, finds where you are.) This page lists every
+server Keepr talks to and what each one can see. If you find anything this
+page leaves out, please open an issue.</p>
+<h2 id="your-matrix-server">Your Matrix server</h2>
+<p>Your account lives on the Matrix server you pick (for example
+unredacted.org or matrix.org). Keepr sends your messages, files, profile and
+status there. In encrypted chats, messages and files are encrypted on your
+device first, so the server only stores scrambled data. The server can
+still see who you talk to and when (Matrix metadata). The server's own
+privacy policy applies to it.</p>
+<p>Things the server can read even in encrypted chats:</p>
+<ul>
+<li><strong>Your status and time zone.</strong> They're saved in each direct chat so the
+  other person can see them, and Matrix doesn't encrypt that kind of data.
+  Choose who sees them (or nobody) in Settings &gt; Security.</li>
+<li><strong>Your group tag</strong>, if you pick one. It's part of your member info in
+  each group.</li>
+<li><strong>Call links in unencrypted chats.</strong> A call link contains the call's
+  password, so in a chat that isn't encrypted anyone in the chat (and the
+  server) can join the call.</li>
+</ul>
+<p>Link previews are fetched by your server. In encrypted chats they're off
+unless you switch them on (Settings &gt; Security), because the server would
+then see the links.</p>
+<h2 id="notifications-android">Notifications (Android)</h2>
+<ul>
+<li><strong>Direct connection (default):</strong> Keepr stays connected to your Matrix
+  server. Nothing else is involved.</li>
+<li><strong>Built-in, no Google:</strong> uses ntfy.sh. It only sees a room and message ID
+  and when a message arrived, never the message.</li>
+</ul>
+<p>There is no Firebase, Google or other push service in Keepr. On iPhone,
+Keepr doesn't use a push service.</p>
+<h2 id="calls">Calls</h2>
+<p>Calls use Element Call (<code>call.element.io</code> unless you set another call
+server in Settings). Calls are end-to-end encrypted with a password that's
+part of the call link; the call service carries encrypted audio and video
+and sees the name you join with and your IP address. Keepr only opens call
+links that point to a call server.</p>
+<h2 id="other-servers-keepr-contacts">Other servers Keepr contacts</h2>
+<ul>
+<li><strong>GitHub:</strong> the Android version from GitHub checks for updates every few
+  hours (<code>api.github.com</code>). The Google Play version doesn't; Google Play
+  updates it. iPhone update lists (SideStore / AltStore) and the
+  website (get-keepr.github.io) are on GitHub too.</li>
+<li><strong>get-keepr.github.io:</strong> the list of suggested servers when you sign in,
+  and the help page.</li>
+<li><strong>Google Fonts (<code>fonts.gstatic.com</code>):</strong> the animated emoji in reaction
+  and effect menus are downloaded from there when shown. Low data mode
+  turns them off.</li>
+<li>Only when you use them: wallpapers and imported themes for the HyDE look
+  (GitHub: HyDE's gallery and the theme authors' repositories), sticker
+  packs you import from Sticker.ly.</li>
+</ul>
+<h2 id="on-your-device">On your device</h2>
+<p>On phones, chats are stored in an encrypted database. In the web version,
+the browser stores them without that encryption, so anyone using the same
+browser profile could read them; use "Log out when the browser closes" on
+shared computers.</p>
+<p>Permissions are asked for only when you use the feature: camera,
+microphone, photos, location (sharing a location) and contacts (sharing a
+contact; your contacts never leave the phone unless you send one).
+Chat backups are encrypted with your backup password (AES-256).</p>
+<h2 id="who-is-responsible">Who is responsible</h2>
+<p>Keepr is made by an independent developer (GitHub: blackshadowde). Keepr has
+no servers and receives no data about you, so the developer holds nothing
+about you. Your Matrix server is responsible for the data stored there
+(see its own privacy policy).</p>
+<h2 id="legal-basis">Legal basis</h2>
+<p>Keepr only sends data to make the features you use work (sending messages,
+calls, notifications), on your request. Under the GDPR that is processing
+needed to provide the service you asked for (Art. 6(1)(b)).</p>
+<h2 id="how-long-data-is-kept">How long data is kept</h2>
+<ul>
+<li><strong>On your phone:</strong> until you sign out or uninstall Keepr.</li>
+<li><strong>On your Matrix server:</strong> as long as that server keeps it (its policy).</li>
+<li><strong>ntfy.sh</strong> (only with "Built-in" notifications): keeps a notification
+  for up to 12 hours so it can be delivered.</li>
+<li><strong>The developer:</strong> nothing is kept, because nothing is received.</li>
+</ul>
+<h2 id="your-rights">Your rights</h2>
+<p>You can see, export or delete your data on your Matrix server (sign in to
+your server's account page), and delete your account at any time: see
+<a href="delete-account.html">Delete your account</a>. As the developer holds no
+data about you, there is nothing to request from Keepr itself.</p>
+<h2 id="data-outside-your-country">Data outside your country</h2>
+<p>Depending on the services you use, data may go to servers in other
+countries: your Matrix server, ntfy.sh, call.element.io, GitHub and Google
+Fonts (mostly in the EU and the USA). Each has its own privacy policy.</p>
+<h2 id="children">Children</h2>
+<p>Keepr is not meant for children. You need to be at least 16 to use it (or
+the minimum age in your country, if higher).</p>
+<h2 id="changes">Changes</h2>
+<p>If this policy changes, the new version is published on this page and the
+change is listed in the <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/CHANGELOG.md">changelog</a>.</p>
+<h2 id="contact">Contact</h2>
+<p>Questions: open an issue at <a href="https://github.com/blackshadowde/Keepr/issues">https://github.com/blackshadowde/Keepr/issues</a>,
+or write to the email address on Keepr's Google Play page. Security problems:
+report privately at <a href="https://github.com/blackshadowde/Keepr/security/advisories/new">https://github.com/blackshadowde/Keepr/security/advisories/new</a></p>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="foot" id="close">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="30" height="30"><span>Keepr</span></a>
+        <p>Private messaging, made personal.</p>
+      </div>
+      <div class="foot-cols">
+        <nav aria-label="Keepr">
+          <h4>Keepr</h4>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#privacy">Privacy</a>
+          <a href="index.html#support">Support Keepr</a>
+          <a href="faq.html">Help center</a>
+        </nav>
+        <nav aria-label="Download">
+          <h4>Download</h4>
+          <a href="https://play.google.com/store/apps/details?id=app.vibe.chat">Google Play</a>
+          <a href="index.html#download">Android APK</a>
+          <a href="index.html#download">iPhone</a>
+          <a href="https://blackshadowde.github.io/Keepr/">Web</a>
+        </nav>
+        <nav aria-label="Developers">
+          <h4>Developers</h4>
+          <a href="https://github.com/blackshadowde/Keepr">Source code</a>
+          <a href="https://github.com/blackshadowde/Keepr/releases">Releases</a>
+          <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/CHANGELOG.md">Changelog</a>
+          <a href="https://github.com/blackshadowde/Keepr/issues">Report a problem</a>
+        </nav>
+        <nav aria-label="Legal">
+          <h4>Legal</h4>
+          <a href="terms.html">Terms of use</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="delete-account.html">Delete your account</a>
+        </nav>
+      </div>
+    </div>
+    <div class="foot-row">
+      <span>© 2026 Keepr</span>
+      <nav aria-label="More"></nav>
+    </div>
+    <p class="foot-fine">Keepr is free software under the GNU AGPL v3, based on <a href="https://github.com/krille-chan/fluffychat">FluffyChat</a>. Matrix is an open standard from the <a href="https://matrix.org">Matrix.org Foundation</a>. Keepr is an independent project and is not affiliated with or endorsed by any other app or company. Google Sans Flex font under the <a href="assets/GoogleSansFlex-OFL.txt">SIL Open Font License</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

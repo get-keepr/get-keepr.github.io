@@ -3,61 +3,322 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keepr Help</title>
-<meta name="description" content="Answers to common questions about Keepr: notifications without Google, encryption, finding people and stickers.">
-<meta name="theme-color" content="#0B0C0E">
+<title>Help center · Keepr</title>
+<meta name="description" content="Answers to common questions about Keepr: getting started, chats, privacy and encryption, notifications, calls, your account and updates.">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://get-keepr.github.io/faq.html">
 <link rel="icon" href="assets/icon.png">
-<style>
-@font-face{font-family:Figtree;src:url(assets/figtree.ttf)}
-:root{--bg:#0B0C0E;--surface:#16171A;--line:#2A2C31;--text:#F2F3F5;--muted:#A3A8B0;--blurple:#8A94FF}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Figtree,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:40px 16px 80px}
-a{color:var(--blurple)}
-.top{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:18px}
-h1{font-size:clamp(28px,6vw,40px);margin:32px 0 8px}
-.lead{color:var(--muted);margin:0 0 32px}
-section{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:0 0 14px;scroll-margin-top:16px}
-section:target{border-color:var(--blurple)}
-h2{font-size:19px;margin:0 0 8px}
-p,li{color:var(--muted);margin:0 0 8px}
-ul{padding-left:20px;margin:0}
-b{color:var(--text)}
-</style>
+<link rel="preload" href="assets/gsf-semibold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/gsf-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=13">
 </head>
-<body>
-<main>
-<a class="top" href="./"><img src="assets/icon.png" alt="" width="28" height="28">Keepr</a>
-<h1>Help</h1>
-<p class="lead">Quick answers to the questions people ask most.</p>
-
-<section id="push_without_google_services">
-<h2>Can I get notifications without Google?</h2>
-<p>Yes. In <b>Settings → Notifications</b> pick one of the two Google-free ways:</p>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav scrolled" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Keepr home">
+      <img src="assets/icon.png" alt="" width="34" height="34">
+      <span>Keepr</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#download">Get Keepr</a>
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="faq.html" aria-current="page">Help</a>
+      <a href="https://github.com/blackshadowde/Keepr">Source code</a>
+    </nav>
+    <a class="btn outline small nav-cta" href="index.html#support">Support Keepr</a>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Support</p>
+    <h1>How can we help?</h1>
+    <p class="lead">Answers to common questions about Keepr: getting started, chats, privacy, notifications and more.</p>
+    <form class="help-search" role="search" onsubmit="return false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search the help center" aria-label="Search the help center" autocomplete="off">
+    </form>
+  </div>
+</section>
+<section class="doc-wrap">
+  <div class="wrap doc-grid">
+    <aside class="toc" aria-label="Topics">
+      <p class="toc-title">Topics</p>
+      <nav>
+        <a href="#getting-started">Getting started</a>
+        <a href="#chats">Chats and messages</a>
+        <a href="#bujji">Bujji, your typing buddy</a>
+        <a href="#privacy">Privacy and security</a>
+        <a href="#notifications">Notifications and sounds</a>
+        <a href="#calls">Calls</a>
+        <a href="#account">Your account</a>
+        <a href="#updates">Updates</a>
+      </nav>
+    </aside>
+    <div class="help">
+    <section class="qa-group" id="getting-started">
+      <h2>Getting started</h2>
+      <details class="qa" id="what_is_keepr">
+        <summary>What is Keepr?</summary>
+        <div class="ans"><p>Keepr is a free, open-source messaging app. Chat one to one, in groups or in spaces with channels, make voice and video calls, and share photos, files, polls and places. Every direct chat and private group is end-to-end encrypted.</p>
+<p>Keepr is built on Matrix, an open standard for messaging, so you can talk to people who use any other Matrix app.</p></div>
+      </details>
+      <details class="qa" id="is_keepr_free">
+        <summary>Is Keepr free?</summary>
+        <div class="ans"><p>Yes. Keepr is free, has no ads and no paid tiers. It's made by an independent developer, and you can <a href="index.html#support">support its development</a> if you'd like to.</p></div>
+      </details>
+      <details class="qa" id="which_devices">
+        <summary>Which devices can I use Keepr on?</summary>
+        <div class="ans"><p>Android (from Google Play or as a direct download), iPhone (through SideStore or AltStore) and any modern web browser. <a href="index.html#download">See all the ways to get Keepr</a>.</p></div>
+      </details>
+      <details class="qa" id="phone_number">
+        <summary>Do I need a phone number?</summary>
+        <div class="ans"><p>No. You sign up with a username of your choosing. Your phone number and contacts stay on your phone.</p></div>
+      </details>
+      <details class="qa" id="choosing_a_server">
+        <summary>What is a Matrix server, and which one should I pick?</summary>
+        <div class="ans"><p>Your account lives on a Matrix server, a bit like an email address lives with an email provider. Keepr doesn't run its own servers. When you sign up, Keepr suggests a few public servers, and you can also enter any other Matrix server you trust.</p>
+<p>Whichever server you pick, you can talk to people on every other Matrix server. The server you choose has its own rules and privacy policy, so it's worth reading them.</p></div>
+      </details>
+      <details class="qa" id="how_do_i_find_other_users">
+        <summary>How do I find people?</summary>
+        <div class="ans"><p>Everyone on Matrix has an ID that looks like <b>@name:server.org</b>. Tap the add-contact button and type, paste or scan someone's ID. Keepr also suggests names from your server's user directory as you type.</p>
+<p>To share your own ID, the new chat screen shows your QR code for others to scan, and you can share a link to yourself.</p></div>
+      </details>
+      <details class="qa" id="other_matrix_apps">
+        <summary>Can I talk to people who use other Matrix apps?</summary>
+        <div class="ans"><p>Yes. Keepr speaks the Matrix standard, so chats, groups and calls work with people on other Matrix apps. A few Keepr extras, like the post-quantum layer, only switch on when everyone in the chat uses Keepr; everyone else simply gets ordinary messages.</p></div>
+      </details>
+    </section>
+    <section class="qa-group" id="chats">
+      <h2>Chats and messages</h2>
+      <details class="qa" id="message_actions">
+        <summary>How do I reply to, edit or delete a message?</summary>
+        <div class="ans"><p>Hold the message. Its actions fan out around it: slide your finger to one and let go, or lift your finger and tap. Reactions sit on the inner ring. Your own messages offer Edit and Delete; <b>More</b> opens the full list.</p></div>
+      </details>
+      <details class="qa" id="reply_from_home">
+        <summary>Can I reply without opening a chat?</summary>
+        <div class="ans"><p>Yes. Chats with new messages appear at the top of your home as cards, each with its own reply box. Answer right there, or tap <b>Open</b> to go to the chat.</p></div>
+      </details>
+      <details class="qa" id="polls_and_places">
+        <summary>How do I send a poll or share a place?</summary>
+        <div class="ans"><p>Tap <b>+</b> next to the text box and choose <b>Poll</b> or <b>Location</b>. A poll shows how people voted as the answers come in. A location can be where you are now or any place you pick on the map.</p></div>
+      </details>
+      <details class="qa" id="send_later">
+        <summary>Can I schedule a message?</summary>
+        <div class="ans"><p>Yes. Write your message, then hold Bujji above the text box and choose <b>Send later</b>. Scheduled messages for a chat are listed on that chat's page, where you can change or cancel them.</p></div>
+      </details>
+      <details class="qa" id="disappearing_messages">
+        <summary>How do disappearing messages work?</summary>
+        <div class="ans"><p>Open the chat's page from the chat bar and choose <b>Disappearing messages</b>. Pick how long messages stay, from one hour up to ninety days. The setting applies to new messages in that chat.</p></div>
+      </details>
+      <details class="qa" id="locked_chats">
+        <summary>How do I lock a chat?</summary>
+        <div class="ans"><p>Hold the chat in your list and choose <b>Lock chat</b>. Locked chats leave your list and open only with your fingerprint. To find them again, hold the <b>Chats</b> title on your home.</p></div>
+      </details>
+      <details class="qa" id="how_do_i_get_stickers">
+        <summary>How do I get stickers?</summary>
+        <div class="ans"><p>Stickers and custom emoji come in packs. Open <b>Settings → Chats &amp; storage → Custom emojis and stickers</b> to create a pack from your own pictures or import a pack file. Packs added to a group are available to everyone in it, and packs you don't want in the sticker tray can be hidden.</p></div>
+      </details>
+      <details class="qa" id="groups_and_spaces">
+        <summary>What is the difference between a group and a space?</summary>
+        <div class="ans"><p>A group is a single chat with several people. A space brings several chats together under one name, like channels for a club, a team or a community. You can invite people to either with a link.</p></div>
+      </details>
+    </section>
+    <section class="qa-group" id="bujji">
+      <h2>Bujji, your typing buddy</h2>
+      <details class="qa" id="what_is_bujji">
+        <summary>Who is Bujji?</summary>
+        <div class="ans"><p>Bujji is a small companion that sits just above your text box. It reacts to what you type, hops when you send, covers its eyes before you send something that looks like a password or card number, and falls asleep late at night. Tap it to make it giggle, and hold it for Send later and reminders.</p></div>
+      </details>
+      <details class="qa" id="bujji_privacy">
+        <summary>Does Bujji read my messages?</summary>
+        <div class="ans"><p>Bujji reacts to your words on your phone only. Nothing it notices is sent anywhere or stored outside your device.</p></div>
+      </details>
+      <details class="qa" id="bujji_settings">
+        <summary>Can I rename Bujji or turn it off?</summary>
+        <div class="ans"><p>Yes. Hold Bujji and open its settings to rename it, pick an outfit or switch it off. You'll find the same options in Settings under <b>Typing buddy</b>.</p></div>
+      </details>
+    </section>
+    <section class="qa-group" id="privacy">
+      <h2>Privacy and security</h2>
+      <details class="qa" id="how_to_use_end_to_end_encryption">
+        <summary>How does encryption work?</summary>
+        <div class="ans"><p>Direct messages and private groups are end-to-end encrypted: only the people in the chat can read them. Set up <b>Chat backup</b> in Settings with a recovery key so you can read old messages on a new device, and verify the devices of the people you talk to by comparing emoji.</p></div>
+      </details>
+      <details class="qa" id="strict_encryption">
+        <summary>What is strict encryption?</summary>
+        <div class="ans"><p>Strict encryption replaces a chat's message key for every single message, in direct chats and groups, instead of Matrix's default of every 100 messages or every week. If a key were ever exposed, it would reveal as little as possible.</p>
+<p>Because it's a setting of the chat rather than of the app, every Matrix app in that chat follows it. Keepr turns it on for chats you create (Settings → Security), and you can switch it on in an existing chat's encryption settings if you're allowed to change them. A new key per message means more key sharing between devices, which is heavier in very large groups.</p></div>
+      </details>
+      <details class="qa" id="post_quantum">
+        <summary>What is post-quantum protection?</summary>
+        <div class="ans"><p>Direct chats between Keepr phones add an extra layer of encryption, inside the normal end-to-end encryption, that is designed to resist attacks by future quantum computers. It uses ML-KEM-768, a standard published by NIST.</p>
+<p>It switches on by itself when every device of both people runs Keepr with a checked post-quantum key, and a small lock appears next to the name in the chat. It covers text messages, edits and replies; photos, files and groups use the standard encryption for now. If anyone uses another app, messages are sent the normal way so nobody receives something they can't read.</p></div>
+      </details>
+      <details class="qa" id="what_server_sees">
+        <summary>What can my server see?</summary>
+        <div class="ans"><p>In encrypted chats, your server stores only scrambled data and can't read your messages, photos or calls. Like any messaging server, it can still see account details such as your username, who you talk to and when, and your IP address. Each server's own privacy policy explains what it keeps.</p></div>
+      </details>
+      <details class="qa" id="does_keepr_collect_data">
+        <summary>Does Keepr collect my data?</summary>
+        <div class="ans"><p>No. Keepr has no analytics, no ads and no tracking code, and Keepr's developer runs no servers that receive your data. The <a href="privacy.html">privacy policy</a> lists every service Keepr connects to and what each one can see.</p></div>
+      </details>
+      <details class="qa" id="verify_devices">
+        <summary>Why should I verify devices?</summary>
+        <div class="ans"><p>Verifying makes sure you're talking to the right person and not to someone pretending to be them. Open the person's profile, choose to verify, and compare the emoji on both screens.</p></div>
+      </details>
+      <details class="qa" id="block_screenshots">
+        <summary>Can I stop screenshots of my chats?</summary>
+        <div class="ans"><p>On Android, turn on <b>Block screenshots</b> in <b>Settings → Security &amp; sign-in</b>. Screenshots and screen recordings of Keepr then come out blank, and so does its preview in recent apps.</p></div>
+      </details>
+      <details class="qa" id="report_and_block">
+        <summary>How do I report or block someone?</summary>
+        <div class="ans"><p>To report a message, hold it and choose <b>Report</b> (under <b>More</b>). To report or block a person, open their profile and choose <b>Report</b> or <b>Block</b>. Reports go to the admins of your server. See the <a href="terms.html#report">terms of use</a> for more.</p></div>
+      </details>
+    </section>
+    <section class="qa-group" id="notifications">
+      <h2>Notifications and sounds</h2>
+      <details class="qa" id="push_without_google_services">
+        <summary>Can I get notifications without Google?</summary>
+        <div class="ans"><p>Yes. In <b>Settings → Notifications</b>, pick one of the two Google-free ways:</p>
 <ul>
-<li><b>Direct connection</b> (default): Keepr keeps its own connection to your server. No Google involved; allow Keepr to run in the background so Android doesn't stop it.</li>
-<li><b>Built-in, no Google</b>: uses ntfy, an open push service, with no Google.</li>
-</ul>
+<li><b>Direct connection</b> (default): Keepr keeps its own connection to your server. Allow Keepr to run in the background so Android doesn't stop it.</li>
+<li><b>Built-in, no Google</b>: uses ntfy, an open push service, which only sees that a message arrived, never what it says.</li>
+</ul></div>
+      </details>
+      <details class="qa" id="notifications_late">
+        <summary>My notifications arrive late or not at all. What can I do?</summary>
+        <div class="ans"><p>Most delays come from Android's battery saving. Open your phone's settings for Keepr, allow it to run in the background and set battery use to unrestricted. Some phones also have their own app-sleeping lists; make sure Keepr isn't on them. If that doesn't help, try the other notification method in <b>Settings → Notifications</b>.</p></div>
+      </details>
+      <details class="qa" id="sounds">
+        <summary>Can I change the message sounds?</summary>
+        <div class="ans"><p>Yes. In <b>Settings → Notifications</b> choose a sound pack (Glass, Wood, Air or Classic), each with a play button to try it. You can also pick <b>Your own sound</b> from a sound file on your phone.</p></div>
+      </details>
+    </section>
+    <section class="qa-group" id="calls">
+      <h2>Calls</h2>
+      <details class="qa" id="calls_encrypted">
+        <summary>Are calls encrypted?</summary>
+        <div class="ans"><p>Yes. Voice and video calls are end-to-end encrypted. They run through a call service (call.element.io unless you choose another one in Settings), which carries only encrypted audio and video. If you leave a call screen, the call keeps going in a small floating window.</p></div>
+      </details>
+    </section>
+    <section class="qa-group" id="account">
+      <h2>Your account</h2>
+      <details class="qa" id="new_device">
+        <summary>How do I move to a new phone without losing my messages?</summary>
+        <div class="ans"><p>Before you switch, set up <b>Chat backup</b> in Settings and keep your recovery key somewhere safe. On the new phone, sign in with the same account and enter the recovery key when asked; your old messages can then be read again.</p></div>
+      </details>
+      <details class="qa" id="cant_read_old_messages">
+        <summary>Why can&#x27;t I read some older messages?</summary>
+        <div class="ans"><p>Encrypted messages can only be read on devices that have their keys. If you signed in on a new device without restoring your chat backup, enter your recovery key in Settings, or verify the new device from one you're already signed in on.</p></div>
+      </details>
+      <details class="qa" id="shared_computer">
+        <summary>Is it safe to use Keepr on a shared computer?</summary>
+        <div class="ans"><p>On the web, your browser keeps your chats so they load quickly. On a computer other people use, turn on <b>Log out when the browser closes</b> when you sign in, so nothing is left behind.</p></div>
+      </details>
+      <details class="qa" id="delete_account">
+        <summary>How do I delete my account?</summary>
+        <div class="ans"><p>Open <b>Settings → Security &amp; sign-in</b> and tap <b>Delete account</b>. Your server then removes the account for good. <a href="delete-account.html">Read the full guide</a>, including how to do it without the app.</p></div>
+      </details>
+    </section>
+    <section class="qa-group" id="updates">
+      <h2>Updates</h2>
+      <details class="qa" id="updating">
+        <summary>How do I keep Keepr up to date?</summary>
+        <div class="ans"><ul>
+<li><b>Google Play:</b> updates arrive through the Play Store.</li>
+<li><b>Direct download:</b> Keepr checks for new versions itself and offers them in the app. You can also use <a href="https://obtainium.imranr.dev">Obtainium</a>.</li>
+<li><b>iPhone:</b> new versions appear in SideStore or AltStore.</li>
+<li><b>Web:</b> always the newest version when you open it.</li>
+</ul></div>
+      </details>
+      <details class="qa" id="is_it_safe">
+        <summary>How do I know the app is safe to install?</summary>
+        <div class="ans"><p>Every release is built in public from the <a href="https://github.com/blackshadowde/Keepr">source code</a> and scanned by dozens of antivirus engines on VirusTotal. The result and the file's SHA-256 fingerprint are published with each release, so you can check the file you downloaded is the one that was scanned.</p></div>
+      </details>
+    </section>
+      <p class="help-empty" hidden>No answers match that search. Try other words, or <a href="https://github.com/blackshadowde/Keepr/issues">ask on GitHub</a>.</p>
+      <div class="doc-help card">
+        <div><b>Didn't find your answer?</b><p>Ask on GitHub and we'll help. Report security problems privately.</p></div>
+        <div class="doc-help-acts"><a class="btn primary small" href="https://github.com/blackshadowde/Keepr/issues">Ask on GitHub</a><a class="btn outline small" href="https://github.com/blackshadowde/Keepr/security/advisories/new">Report a security issue</a></div>
+      </div>
+    </div>
+  </div>
 </section>
-
-<section id="how_to_use_end_to_end_encryption">
-<h2>How does encryption work?</h2>
-<p>Direct messages and private groups are end-to-end encrypted: only the people in the chat can read them. Set up <b>Chat backup</b> in Settings with a recovery key so you can read old messages on a new device, and verify the devices of people you talk to by comparing emoji.</p>
-<p><b>Strict encryption</b> changes a chat's own encryption setting so its message key is replaced much more often: for every single message, in direct chats and groups alike, instead of Matrix's default of 100 messages or a week. One leaked key then reveals as little as possible. Because it's a setting of the chat (not of the app), every Matrix app in that chat follows it. Keepr turns it on for chats you create (Settings, Security); you can switch it on in an existing chat's encryption settings if you're allowed to change them. Chats without it, including ones others created, keep the default. A new key per message means more key sharing between devices, which is heavier in big groups.</p>
-</section>
-
-<section id="how_do_i_find_other_users">
-<h2>How do I find people?</h2>
-<p>Everyone on Matrix has an ID that looks like <b>@name:server.org</b>. Tap the add-contact button and type, paste or scan someone's ID. Keepr also suggests names from your server's user directory as you type. To share your own ID, the new chat screen shows your QR code for others to scan.</p>
-</section>
-
-<section id="how_do_i_get_stickers">
-<h2>How do I get stickers?</h2>
-<p>Stickers and custom emoji come in packs. Open <b>Settings → Chats &amp; storage → Custom emojis and stickers</b> to create a pack from your own pictures or import a pack file. Packs added to a group are available to everyone in it. Packs you don't want in the sticker tray can be hidden.</p>
-</section>
-
-<p class="lead" style="margin-top:28px">Something else? <a href="https://github.com/blackshadowde/Keepr/issues">Ask on GitHub</a>.</p>
 </main>
+<footer class="foot" id="close">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="30" height="30"><span>Keepr</span></a>
+        <p>Private messaging, made personal.</p>
+      </div>
+      <div class="foot-cols">
+        <nav aria-label="Keepr">
+          <h4>Keepr</h4>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#privacy">Privacy</a>
+          <a href="index.html#support">Support Keepr</a>
+          <a href="faq.html">Help center</a>
+        </nav>
+        <nav aria-label="Download">
+          <h4>Download</h4>
+          <a href="https://play.google.com/store/apps/details?id=app.vibe.chat">Google Play</a>
+          <a href="index.html#download">Android APK</a>
+          <a href="index.html#download">iPhone</a>
+          <a href="https://blackshadowde.github.io/Keepr/">Web</a>
+        </nav>
+        <nav aria-label="Developers">
+          <h4>Developers</h4>
+          <a href="https://github.com/blackshadowde/Keepr">Source code</a>
+          <a href="https://github.com/blackshadowde/Keepr/releases">Releases</a>
+          <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/CHANGELOG.md">Changelog</a>
+          <a href="https://github.com/blackshadowde/Keepr/issues">Report a problem</a>
+        </nav>
+        <nav aria-label="Legal">
+          <h4>Legal</h4>
+          <a href="terms.html">Terms of use</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="delete-account.html">Delete your account</a>
+        </nav>
+      </div>
+    </div>
+    <div class="foot-row">
+      <span>© 2026 Keepr</span>
+      <nav aria-label="More"></nav>
+    </div>
+    <p class="foot-fine">Keepr is free software under the GNU AGPL v3, based on <a href="https://github.com/krille-chan/fluffychat">FluffyChat</a>. Matrix is an open standard from the <a href="https://matrix.org">Matrix.org Foundation</a>. Keepr is an independent project and is not affiliated with or endorsed by any other app or company. Google Sans Flex font under the <a href="assets/GoogleSansFlex-OFL.txt">SIL Open Font License</a>.</p>
+  </div>
+</footer>
+<script>
+// help center: open the answer a link points to, and filter as you type
+(function () {
+  function openHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'start' }); }
+  }
+  openHash();
+  addEventListener('hashchange', openHash);
+  var input = document.getElementById('q'), empty = document.querySelector('.help-empty');
+  var items = [].slice.call(document.querySelectorAll('.qa'));
+  input.addEventListener('input', function () {
+    var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), any = false;
+    items.forEach(function (d) {
+      var t = d.textContent.toLowerCase();
+      var hit = words.every(function (w) { return t.indexOf(w) >= 0; });
+      d.hidden = !hit; if (hit) any = true;
+      d.open = words.length > 0 && hit;
+    });
+    document.querySelectorAll('.qa-group').forEach(function (g) {
+      g.hidden = !g.querySelector('.qa:not([hidden])');
+    });
+    empty.hidden = any;
+  });
+})();
+</script>
 </body>
 </html>

@@ -3,37 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terms of Use</title>
-<meta name="description" content="Rules for using Keepr, and how Keepr handles abuse and child safety.">
-<meta name="theme-color" content="#0B0C0E">
+<title>Terms of use · Keepr</title>
+<meta name="description" content="The rules for using Keepr, how to report and block, and Keepr&#x27;s child-safety policy.">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://get-keepr.github.io/terms.html">
 <link rel="icon" href="assets/icon.png">
-<style>
-@font-face{font-family:Figtree;src:url(assets/figtree.ttf)}
-:root{--bg:#0B0C0E;--surface:#16171A;--line:#2A2C31;--text:#F2F3F5;--muted:#A3A8B0;--blurple:#8A94FF}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Figtree,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:40px 16px 80px}
-a{color:var(--blurple)}
-.top{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:18px}
-h1{font-size:clamp(28px,6vw,40px);margin:32px 0 8px}
-.lead{color:var(--muted);margin:0 0 32px}
-section{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:0 0 14px;scroll-margin-top:16px}
-section:target{border-color:var(--blurple)}
-h2{font-size:19px;margin:0 0 8px}
-p,li{color:var(--muted);margin:0 0 8px}
-ul{padding-left:20px;margin:0}
-b{color:var(--text)}
-</style>
+<link rel="preload" href="assets/gsf-semibold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/gsf-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=13">
 </head>
-<body>
-<main>
-<a class="top" href="./"><img src="assets/icon.png" alt="" width="28" height="28">Keepr</a>
-<h1>Terms of use</h1>
-<p class="lead">By using Keepr you agree to these terms. Keepr is a free, open-source app that works with the Matrix protocol. It has no servers of its own: your account and messages live on the Matrix server you choose, and that server's own terms apply too.</p>
-
-<section id="rules">
-<h2>What you must not do</h2>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav scrolled" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Keepr home">
+      <img src="assets/icon.png" alt="" width="34" height="34">
+      <span>Keepr</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#download">Get Keepr</a>
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="faq.html">Help</a>
+      <a href="https://github.com/blackshadowde/Keepr">Source code</a>
+    </nav>
+    <a class="btn outline small nav-cta" href="index.html#support">Support Keepr</a>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Legal</p>
+    <h1>Terms of use</h1>
+    <p class="lead">By using Keepr you agree to these terms. Keepr is a free, open-source app that works with the Matrix protocol. It has no servers of its own: your account and messages live on the Matrix server you choose, and that server's own terms apply too.</p>
+  </div>
+</section>
+<section class="doc-wrap">
+  <div class="wrap">
+    <article class="doc">
+<section id="rules"><h2>What you must not do</h2>
 <ul>
 <li>Share child sexual abuse material (CSAM) or anything that sexualises, grooms or endangers children.</li>
 <li>Harass, threaten or bully people, or post hate speech.</li>
@@ -43,18 +51,14 @@ b{color:var(--text)}
 </ul>
 <p>Server admins can remove content and suspend accounts that break these rules or the law.</p>
 </section>
-
-<section id="report">
-<h2>Report and block</h2>
+<section id="report"><h2>Report and block</h2>
 <ul>
 <li><b>Report a message:</b> long-press it and choose <b>Report</b>.</li>
 <li><b>Report or block a person:</b> open their profile and choose <b>Report</b> or <b>Block</b>. Blocked people can't reach you.</li>
 <li>Reports go to the admins of your Matrix server, who can act on them. In groups, admins and moderators can also remove messages and members.</li>
 </ul>
 </section>
-
-<section id="child-safety">
-<h2>Child safety</h2>
+<section id="child-safety"><h2>Child safety</h2>
 <p>Keepr has zero tolerance for child sexual abuse and exploitation (CSAE). Anyone sharing CSAM or grooming children will be reported to the server's admins and to the authorities.</p>
 <ul>
 <li>Report it in the app (see above), so the server admins can remove it and close the account.</li>
@@ -62,17 +66,65 @@ b{color:var(--text)}
 <li>To reach Keepr's developer about child safety, report privately <a href="https://github.com/blackshadowde/Keepr/security/advisories/new">here</a>. Reports are handled with priority, and Keepr follows the child-safety laws that apply to it.</li>
 </ul>
 </section>
-
-<section id="other">
-<h2>Other</h2>
+<section id="other"><h2>Other</h2>
 <ul>
 <li>Keepr is provided as is, without warranty (see the <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/LICENSE">AGPL-3.0 licence</a>).</li>
-<li>Privacy: see the <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/PRIVACY.md">privacy policy</a>. To delete your account, see <a href="delete-account.html">Delete your account</a>.</li>
+<li>Privacy: see the <a href="privacy.html">privacy policy</a>. To delete your account, see <a href="delete-account.html">Delete your account</a>.</li>
 <li>These terms may change; the newest version is always on this page.</li>
 </ul>
 </section>
-
-<p class="lead" style="margin-top:28px">Questions? <a href="https://github.com/blackshadowde/Keepr/issues">Ask on GitHub</a>.</p>
+      <div class="doc-help card">
+        <div><b>Still need help?</b><p>Browse the help center, or ask on GitHub.</p></div>
+        <div class="doc-help-acts"><a class="btn primary small" href="faq.html">Help center</a><a class="btn outline small" href="https://github.com/blackshadowde/Keepr/issues">Ask on GitHub</a></div>
+      </div>
+    </article>
+  </div>
+</section>
 </main>
+<footer class="foot" id="close">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="30" height="30"><span>Keepr</span></a>
+        <p>Private messaging, made personal.</p>
+      </div>
+      <div class="foot-cols">
+        <nav aria-label="Keepr">
+          <h4>Keepr</h4>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#privacy">Privacy</a>
+          <a href="index.html#support">Support Keepr</a>
+          <a href="faq.html">Help center</a>
+        </nav>
+        <nav aria-label="Download">
+          <h4>Download</h4>
+          <a href="https://play.google.com/store/apps/details?id=app.vibe.chat">Google Play</a>
+          <a href="index.html#download">Android APK</a>
+          <a href="index.html#download">iPhone</a>
+          <a href="https://blackshadowde.github.io/Keepr/">Web</a>
+        </nav>
+        <nav aria-label="Developers">
+          <h4>Developers</h4>
+          <a href="https://github.com/blackshadowde/Keepr">Source code</a>
+          <a href="https://github.com/blackshadowde/Keepr/releases">Releases</a>
+          <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/CHANGELOG.md">Changelog</a>
+          <a href="https://github.com/blackshadowde/Keepr/issues">Report a problem</a>
+        </nav>
+        <nav aria-label="Legal">
+          <h4>Legal</h4>
+          <a href="terms.html">Terms of use</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="delete-account.html">Delete your account</a>
+        </nav>
+      </div>
+    </div>
+    <div class="foot-row">
+      <span>© 2026 Keepr</span>
+      <nav aria-label="More"></nav>
+    </div>
+    <p class="foot-fine">Keepr is free software under the GNU AGPL v3, based on <a href="https://github.com/krille-chan/fluffychat">FluffyChat</a>. Matrix is an open standard from the <a href="https://matrix.org">Matrix.org Foundation</a>. Keepr is an independent project and is not affiliated with or endorsed by any other app or company. Google Sans Flex font under the <a href="assets/GoogleSansFlex-OFL.txt">SIL Open Font License</a>.</p>
+  </div>
+</footer>
+
 </body>
 </html>

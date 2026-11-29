@@ -3,59 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delete Account</title>
-<meta name="description" content="How to delete your Keepr (Matrix) account and what happens to your data.">
-<meta name="theme-color" content="#0B0C0E">
+<title>Delete your account · Keepr</title>
+<meta name="description" content="How to delete your Matrix account in Keepr or on your server, and what happens to your data.">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://get-keepr.github.io/delete-account.html">
 <link rel="icon" href="assets/icon.png">
-<style>
-@font-face{font-family:Figtree;src:url(assets/figtree.ttf)}
-:root{--bg:#0B0C0E;--surface:#16171A;--line:#2A2C31;--text:#F2F3F5;--muted:#A3A8B0;--blurple:#8A94FF}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Figtree,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:40px 16px 80px}
-a{color:var(--blurple)}
-.top{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:18px}
-h1{font-size:clamp(28px,6vw,40px);margin:32px 0 8px}
-.lead{color:var(--muted);margin:0 0 32px}
-section{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:0 0 14px;scroll-margin-top:16px}
-section:target{border-color:var(--blurple)}
-h2{font-size:19px;margin:0 0 8px}
-p,li{color:var(--muted);margin:0 0 8px}
-ul{padding-left:20px;margin:0}
-b{color:var(--text)}
-</style>
+<link rel="preload" href="assets/gsf-semibold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/gsf-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=13">
 </head>
-<body>
-<main>
-<a class="top" href="./"><img src="assets/icon.png" alt="" width="28" height="28">Keepr</a>
-<h1>Delete your account</h1>
-<p class="lead">Keepr has no accounts of its own. You sign in with a Matrix account, which lives on the Matrix server you chose (for example matrix.org or unredacted.org). Deleting it happens on that server.</p>
-
-<section id="in-app">
-<h2>In the Keepr app</h2>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav scrolled" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Keepr home">
+      <img src="assets/icon.png" alt="" width="34" height="34">
+      <span>Keepr</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#download">Get Keepr</a>
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="faq.html">Help</a>
+      <a href="https://github.com/blackshadowde/Keepr">Source code</a>
+    </nav>
+    <a class="btn outline small nav-cta" href="index.html#support">Support Keepr</a>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Account</p>
+    <h1>Delete your account</h1>
+    <p class="lead">Keepr has no accounts of its own. You sign in with a Matrix account, which lives on the Matrix server you chose (for example matrix.org or unredacted.org). Deleting it happens on that server.</p>
+  </div>
+</section>
+<section class="doc-wrap">
+  <div class="wrap">
+    <article class="doc">
+<section id="in-app"><h2>In the Keepr app</h2>
 <ul>
 <li>Open <b>Settings → Security &amp; sign-in</b>.</li>
 <li>Tap <b>Delete account</b> at the bottom, read the warning, and type your Matrix ID to confirm. Your server may also ask for your password.</li>
 </ul>
 <p>Your server then deactivates the account for good: you can't sign in again, and the username can't be used again. Keepr also asks the server to erase the messages you sent. (Servers that manage accounts on their own page, like matrix.org, may send you there instead; see below.)</p>
 </section>
-
-<section id="web">
-<h2>Without the app</h2>
+<section id="web"><h2>Without the app</h2>
 <p>Use your server's own account page. On matrix.org: sign in at <a href="https://account.matrix.org">account.matrix.org</a> and choose to deactivate the account. Other servers have a similar page, or you can sign in at <a href="https://app.element.io">app.element.io</a> and use Settings → Account → Deactivate account. If your server has no such option, contact its admin.</p>
 </section>
-
-<section id="data">
-<h2>What happens to your data</h2>
+<section id="data"><h2>What happens to your data</h2>
 <ul>
 <li><b>On the server:</b> your profile, devices and sign-ins are removed. Keepr asks it to erase your messages too. Copies already delivered to other people's devices stay with them, as with email.</li>
 <li><b>On your phone:</b> signing out or uninstalling Keepr deletes everything Keepr stored on the device, including your encryption keys.</li>
-<li><b>Keepr itself</b> keeps nothing about you: it has no servers, no analytics and no tracking. See the <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/PRIVACY.md">privacy policy</a>.</li>
+<li><b>Keepr itself</b> keeps nothing about you: it has no servers, no analytics and no tracking. See the <a href="privacy.html">privacy policy</a>.</li>
 </ul>
 </section>
-
-<p class="lead" style="margin-top:28px">Questions? <a href="https://github.com/blackshadowde/Keepr/issues">Ask on GitHub</a>.</p>
+      <div class="doc-help card">
+        <div><b>Still need help?</b><p>Browse the help center, or ask on GitHub.</p></div>
+        <div class="doc-help-acts"><a class="btn primary small" href="faq.html">Help center</a><a class="btn outline small" href="https://github.com/blackshadowde/Keepr/issues">Ask on GitHub</a></div>
+      </div>
+    </article>
+  </div>
+</section>
 </main>
+<footer class="foot" id="close">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="30" height="30"><span>Keepr</span></a>
+        <p>Private messaging, made personal.</p>
+      </div>
+      <div class="foot-cols">
+        <nav aria-label="Keepr">
+          <h4>Keepr</h4>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#privacy">Privacy</a>
+          <a href="index.html#support">Support Keepr</a>
+          <a href="faq.html">Help center</a>
+        </nav>
+        <nav aria-label="Download">
+          <h4>Download</h4>
+          <a href="https://play.google.com/store/apps/details?id=app.vibe.chat">Google Play</a>
+          <a href="index.html#download">Android APK</a>
+          <a href="index.html#download">iPhone</a>
+          <a href="https://blackshadowde.github.io/Keepr/">Web</a>
+        </nav>
+        <nav aria-label="Developers">
+          <h4>Developers</h4>
+          <a href="https://github.com/blackshadowde/Keepr">Source code</a>
+          <a href="https://github.com/blackshadowde/Keepr/releases">Releases</a>
+          <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/CHANGELOG.md">Changelog</a>
+          <a href="https://github.com/blackshadowde/Keepr/issues">Report a problem</a>
+        </nav>
+        <nav aria-label="Legal">
+          <h4>Legal</h4>
+          <a href="terms.html">Terms of use</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="delete-account.html">Delete your account</a>
+        </nav>
+      </div>
+    </div>
+    <div class="foot-row">
+      <span>© 2026 Keepr</span>
+      <nav aria-label="More"></nav>
+    </div>
+    <p class="foot-fine">Keepr is free software under the GNU AGPL v3, based on <a href="https://github.com/krille-chan/fluffychat">FluffyChat</a>. Matrix is an open standard from the <a href="https://matrix.org">Matrix.org Foundation</a>. Keepr is an independent project and is not affiliated with or endorsed by any other app or company. Google Sans Flex font under the <a href="assets/GoogleSansFlex-OFL.txt">SIL Open Font License</a>.</p>
+  </div>
+</footer>
+
 </body>
 </html>
