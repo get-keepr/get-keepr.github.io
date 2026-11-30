@@ -342,3 +342,37 @@ h3 { font-size: clamp(26px, 2.6vw, 34px); }
   .toc a:hover { border-color: var(--brand); }
   .page-hero { padding: 48px 0 36px; }
 }
+
+/* release notes */
+.releases { min-width: 0; display: grid; gap: 14px; }
+.rel { padding: 0; overflow: hidden; scroll-margin-top: 96px; }
+.rel summary { list-style: none; cursor: pointer; padding: 22px 60px 20px 26px; position: relative; }
+.rel summary::-webkit-details-marker { display: none; }
+.rel summary::after { content: ""; position: absolute; right: 26px; top: 50%; width: 10px; height: 10px; margin-top: -7px; border-right: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(45deg); transition: transform .2s; }
+.rel[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.rel-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rel-head h2 { font-size: 24px; }
+.rel-badge { font-size: 12.5px; font-weight: 600; color: #fff; background: var(--brand); padding: 3px 10px; border-radius: 999px; }
+.rel-badge.pre { background: var(--pale); color: var(--brand); }
+.rel-date { font-size: 15px; color: var(--mute); margin-top: 4px; }
+.rel-body { padding: 4px 26px 26px; border-top: 1px solid var(--line); }
+.rel-body h3 { font-size: 18px; margin: 24px 0 8px; }
+.rel-body p, .rel-body li { font-size: 16.5px; line-height: 1.65; }
+.rel-body ul { padding-left: 20px; }
+.rel-body li + li { margin-top: 6px; }
+.rel-body b { color: var(--ink); font-weight: 600; }
+.rel-body code { background: var(--pale); color: #33366B; padding: 2px 6px; border-radius: 6px; }
+.rel-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.rel-scan { font-size: 15px; font-weight: 600; color: var(--body); text-decoration: none; }
+.rel-scan.clean { color: var(--green); }
+.rel-scan:hover { text-decoration: underline; }
+.rel-sha { margin-top: 14px; font-size: 13px; color: var(--mute); word-break: break-all; }
+.rel-sha span { font-weight: 600; margin-right: 4px; }
+.rel-sha code { background: none; padding: 0; color: var(--mute); }
+.rel-loading, .rel-end { color: var(--mute); font-size: 16px; }
+.rel-more { display: flex; justify-content: center; margin-top: 10px; }
+.rel-fail { padding: 24px 26px; }
+.rel-fail p + p { margin-top: 6px; }
+.rel-fail b { color: var(--ink); }
+#rel-toc { max-height: calc(100vh - 180px); overflow: auto; }
+@media (max-width: 900px) { #rel-toc { max-height: none; } }

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release notes · Keepr</title>
+<meta name="description" content="What is new in each version of Keepr, with downloads and the public antivirus scan for every release.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://get-keepr.github.io/releases.html">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/gsf-semibold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/gsf-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav scrolled" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Keepr home">
+      <img src="assets/icon.png" alt="" width="34" height="34">
+      <span>Keepr</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#download">Get Keepr</a>
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="faq.html">Help</a>
+      <a href="https://github.com/blackshadowde/Keepr">Source code</a>
+    </nav>
+    <a class="btn outline small nav-cta" href="index.html#support">Support Keepr</a>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Updates</p>
+    <h1>Release notes</h1>
+    <p class="lead">What's new in each version of Keepr. Every release is built in public and scanned by dozens of antivirus engines before it reaches you.</p>
+  </div>
+</section>
+<section class="doc-wrap">
+  <div class="wrap doc-grid">
+    <aside class="toc" aria-label="Versions">
+      <p class="toc-title">Versions</p>
+      <nav id="rel-toc"></nav>
+    </aside>
+    <div class="releases" id="releases" aria-live="polite">
+      <p class="rel-loading">Loading release notes…</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot" id="close">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="30" height="30"><span>Keepr</span></a>
+        <p>Private messaging, made personal.</p>
+      </div>
+      <div class="foot-cols">
+        <nav aria-label="Keepr">
+          <h4>Keepr</h4>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#privacy">Privacy</a>
+          <a href="index.html#support">Support Keepr</a>
+          <a href="faq.html">Help center</a>
+        </nav>
+        <nav aria-label="Download">
+          <h4>Download</h4>
+          <a href="https://play.google.com/store/apps/details?id=app.vibe.chat">Google Play</a>
+          <a href="index.html#download">Android APK</a>
+          <a href="index.html#download">iPhone</a>
+          <a href="https://blackshadowde.github.io/Keepr/">Web</a>
+        </nav>
+        <nav aria-label="Developers">
+          <h4>Developers</h4>
+          <a href="https://github.com/blackshadowde/Keepr">Source code</a>
+          <a href="releases.html">Release notes</a>
+          <a href="https://github.com/blackshadowde/Keepr/issues">Report a problem</a>
+        </nav>
+        <nav aria-label="Legal">
+          <h4>Legal</h4>
+          <a href="terms.html">Terms of use</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="delete-account.html">Delete your account</a>
+        </nav>
+      </div>
+    </div>
+    <div class="foot-row">
+      <span>© 2026 Keepr</span>
+      <nav aria-label="More"></nav>
+    </div>
+    <p class="foot-fine">Keepr is free software under the GNU AGPL v3, based on <a href="https://github.com/krille-chan/fluffychat">FluffyChat</a>. Matrix is an open standard from the <a href="https://matrix.org">Matrix.org Foundation</a>. Keepr is an independent project and is not affiliated with or endorsed by any other app or company. Google Sans Flex font under the <a href="assets/GoogleSansFlex-OFL.txt">SIL Open Font License</a>.</p>
+  </div>
+</footer>
+
+<script>
+// Release notes, read from GitHub's list of releases and shown here.
+(function () {
+  var API = 'https://api.github.com/repos/blackshadowde/Keepr/releases?per_page=15&page=';
+  var ALL = 'https://github.com/blackshadowde/Keepr/releases';
+  var box = document.getElementById('releases');
+  var toc = document.getElementById('rel-toc');
+  var page = 1, first = true;
+
+  function esc(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  // small, safe Markdown: escaped first, then **bold**, `code`, https links
+  function inline(t) {
+    return esc(t)
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+  }
+  // the "What's new" part: everything before the --- line
+  function notes(body) {
+    var part = body.split(/\n-{3,}\s*\n/)[0];
+    var out = [], list = false;
+    part.split(/\r?\n/).forEach(function (line) {
+      line = line.trim();
+      if (!line || /^#{1,2} /.test(line) || /^#+ what'?s new/i.test(line)) return;
+      if (/^[-*] /.test(line)) {
+        if (!list) { out.push('<ul>'); list = true; }
+        out.push('<li>' + inline(line.slice(2)) + '</li>');
+        return;
+      }
+      if (list) { out.push('</ul>'); list = false; }
+      if (/^#{3,} /.test(line)) out.push('<h3>' + inline(line.replace(/^#+ /, '')) + '</h3>');
+      else if (/^\*\*[^*]+\*\*$/.test(line)) out.push('<h3>' + esc(line.slice(2, -2)) + '</h3>');
+      else out.push('<p>' + inline(line) + '</p>');
+    });
+    if (list) out.push('</ul>');
+    return out.join('');
+  }
+  function mb(n) { return (n / 1048576).toFixed(1) + ' MB'; }
+  function day(d) { return new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }); }
+
+  function card(rel, latest) {
+    var body = rel.body || '';
+    var apk = (rel.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+    var ipa = (rel.assets || []).filter(function (a) { return /\.ipa$/i.test(a.name); })[0];
+    var sha = (body.match(/SHA-256:\*\*\s*`([0-9a-f]{64})`/i) || [])[1];
+    var vt = body.match(/VirusTotal:\*\*\s*(\d+)\s*\/\s*(\d+)[^(]*\(\[report\]\((https:\/\/www\.virustotal\.com\/gui\/file\/[0-9a-f]{64})\)/i);
+    var id = esc(rel.tag_name);
+    var name = esc(rel.name || rel.tag_name);
+    var el = document.createElement('details');
+    el.className = 'rel card';
+    el.id = rel.tag_name;
+    el.open = latest || location.hash === '#' + encodeURIComponent(rel.tag_name);
+    var scan = vt
+      ? '<a class="rel-scan' + (+vt[1] === 0 ? ' clean' : '') + '" href="' + vt[3] + '" rel="noopener">' +
+        (+vt[1] === 0 ? '✓ ' : '') + vt[1] + ' of ' + vt[2] + ' engines flagged it</a>'
+      : '';
+    el.innerHTML =
+      '<summary><div class="rel-head"><h2>' + name + '</h2>' +
+      (latest ? '<span class="rel-badge">Latest</span>' : '') +
+      (rel.prerelease ? '<span class="rel-badge pre">Preview</span>' : '') +
+      '</div><p class="rel-date">' + day(rel.published_at) + '</p></summary>' +
+      '<div class="rel-body">' + (notes(body) || '<p>No notes for this version.</p>') +
+      '<div class="rel-foot">' +
+      (apk ? '<a class="btn primary small" href="' + esc(apk.browser_download_url) + '">Download APK · ' + mb(apk.size) + '</a>' : '') +
+      (ipa ? '<a class="btn outline small" href="' + esc(ipa.browser_download_url) + '">Download IPA</a>' : '') +
+      scan +
+      '</div>' +
+      (sha ? '<p class="rel-sha"><span>SHA-256</span> <code>' + sha + '</code></p>' : '') +
+      '</div>';
+    var a = document.createElement('a');
+    a.href = '#' + encodeURIComponent(rel.tag_name);
+    a.textContent = (rel.name || rel.tag_name).replace(/^Keepr\s+/i, '') + (latest ? ' · latest' : '');
+    a.addEventListener('click', function () { el.open = true; });
+    toc.appendChild(a);
+    return el;
+  }
+
+  function more() {
+    var b = document.createElement('div');
+    b.className = 'rel-more';
+    b.innerHTML = '<button class="btn outline" type="button">Show older versions</button>';
+    b.querySelector('button').addEventListener('click', function () { b.remove(); load(); });
+    return b;
+  }
+
+  function fail() {
+    box.innerHTML = '<div class="card rel-fail"><p><b>The release notes couldn\'t be loaded right now.</b></p>' +
+      '<p>GitHub may be busy, or your network blocked the request. Try again in a little while, or read them on GitHub.</p>' +
+      '<div class="rel-foot"><button class="btn primary small" type="button" id="rel-retry">Try again</button>' +
+      '<a class="btn outline small" href="' + ALL + '">Open on GitHub</a></div></div>';
+    document.getElementById('rel-retry').addEventListener('click', function () { box.innerHTML = '<p class="rel-loading">Loading release notes…</p>'; load(); });
+  }
+
+  function openHash() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView({ block: 'start' }); }
+  }
+  addEventListener('hashchange', openHash);
+
+  function load() {
+    fetch(API + page)
+      .then(function (r) { if (!r.ok) throw r; return r.json(); })
+      .then(function (list) {
+        if (first) { box.innerHTML = ''; }
+        // the app's own releases; iPhone builds and model files have their own entries on GitHub
+        list.filter(function (r) { return !r.draft && !/model|for iphone/i.test(r.name || ''); }).forEach(function (rel, i) {
+          box.appendChild(card(rel, first && i === 0));
+        });
+        if (first) openHash();
+        first = false;
+        if (list.length === 15) { page++; box.appendChild(more()); }
+        else {
+          var end = document.createElement('p');
+          end.className = 'rel-end';
+          end.innerHTML = 'That\'s every release. Older history is in the <a href="https://github.com/blackshadowde/Keepr/blob/Vibe/CHANGELOG.md">changelog</a>.';
+          box.appendChild(end);
+        }
+      })
+      .catch(function () { if (first) fail(); });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
