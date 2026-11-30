@@ -72,13 +72,14 @@ status there. In encrypted chats, messages and files are encrypted on your
 device first, so the server only stores scrambled data. The server can
 still see who you talk to and when (Matrix metadata). The server's own
 privacy policy applies to it.</p>
+<p>Your status, local time, what you're listening to and your group tag are
+end-to-end encrypted too: Keepr sends them only to the people you chat with
+(and to the people in your encrypted groups, for the tag), as your privacy
+settings allow, so the server can't read them. Choose who sees them (or
+nobody) in Settings &gt; Security. People on an older version of Keepr may
+still see the copy you had before this change, until you update your status.</p>
 <p>Things the server can read even in encrypted chats:</p>
 <ul>
-<li><strong>Your status and time zone.</strong> They're saved in each direct chat so the
-  other person can see them, and Matrix doesn't encrypt that kind of data.
-  Choose who sees them (or nobody) in Settings &gt; Security.</li>
-<li><strong>Your group tag</strong>, if you pick one. It's part of your member info in
-  each group.</li>
 <li><strong>Call links in unencrypted chats.</strong> A call link contains the call's
   password, so in a chat that isn't encrypted anyone in the chat (and the
   server) can join the call.</li>
